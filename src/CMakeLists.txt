@@ -519,6 +519,9 @@ target_link_libraries(onvifinfo onvifcommon onvifdevice onvifdiscovery onvifrepl
 
 if (MSVC)
     set_target_properties(onvifinfo onvifcommon onvifdevice onvifdiscovery onvifreplay onvifprobe onvifrecording onvifreceiver onvifptz onvifmedia onvifmedia2 onvifimaging onvifevent onvifdisplay onvifanalytics PROPERTIES COMPILE_FLAGS "/bigobj")
+elseif (MINGW)
+    # PE/COFF is limited to 32767 sections; the generated soapC.cpp exceeds that
+    set_target_properties(onvifinfo onvifcommon onvifdevice onvifdiscovery onvifreplay onvifprobe onvifrecording onvifreceiver onvifptz onvifmedia onvifmedia2 onvifimaging onvifevent onvifdisplay onvifanalytics PROPERTIES COMPILE_FLAGS "-Wa,-mbig-obj")
 endif ()
 
 if (ANDROID)
