@@ -278,5 +278,32 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         virtual int send_OverrideSegmentDuration(const char *soap_endpoint_url, const char *soap_action, _trc__OverrideSegmentDuration *trc__OverrideSegmentDuration);
         /// Web service asynchronous operation 'recv_OverrideSegmentDuration' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_OverrideSegmentDuration(_trc__OverrideSegmentDurationResponse &trc__OverrideSegmentDurationResponse);
+        //
+        /// Web service synchronous operation 'ListRecordedSegments' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int ListRecordedSegments(_trc__ListRecordedSegments *trc__ListRecordedSegments, _trc__ListRecordedSegmentsResponse &trc__ListRecordedSegmentsResponse) { return this->ListRecordedSegments(NULL, NULL, trc__ListRecordedSegments, trc__ListRecordedSegmentsResponse); }
+        /// Web service synchronous operation 'ListRecordedSegments' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int ListRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ListRecordedSegments *trc__ListRecordedSegments, _trc__ListRecordedSegmentsResponse &trc__ListRecordedSegmentsResponse) { return this->send_ListRecordedSegments(soap_endpoint_url, soap_action, trc__ListRecordedSegments) || this->recv_ListRecordedSegments(trc__ListRecordedSegmentsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_ListRecordedSegments' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_ListRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ListRecordedSegments *trc__ListRecordedSegments);
+        /// Web service asynchronous operation 'recv_ListRecordedSegments' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_ListRecordedSegments(_trc__ListRecordedSegmentsResponse &trc__ListRecordedSegmentsResponse);
+        //
+        /// Web service synchronous operation 'ExportRecordedSegments' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int ExportRecordedSegments(_trc__ExportRecordedSegments *trc__ExportRecordedSegments, _trc__ExportRecordedSegmentsResponse &trc__ExportRecordedSegmentsResponse) { return this->ExportRecordedSegments(NULL, NULL, trc__ExportRecordedSegments, trc__ExportRecordedSegmentsResponse); }
+        /// Web service synchronous operation 'ExportRecordedSegments' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int ExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ExportRecordedSegments *trc__ExportRecordedSegments, _trc__ExportRecordedSegmentsResponse &trc__ExportRecordedSegmentsResponse) { return this->send_ExportRecordedSegments(soap_endpoint_url, soap_action, trc__ExportRecordedSegments) || this->recv_ExportRecordedSegments(trc__ExportRecordedSegmentsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_ExportRecordedSegments' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_ExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ExportRecordedSegments *trc__ExportRecordedSegments);
+        /// Web service asynchronous operation 'recv_ExportRecordedSegments' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_ExportRecordedSegments(_trc__ExportRecordedSegmentsResponse &trc__ExportRecordedSegmentsResponse);
+        //
+        /// Web service synchronous operation 'StopExportRecordedSegments' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int StopExportRecordedSegments(_trc__StopExportRecordedSegments *trc__StopExportRecordedSegments, _trc__StopExportRecordedSegmentsResponse &trc__StopExportRecordedSegmentsResponse) { return this->StopExportRecordedSegments(NULL, NULL, trc__StopExportRecordedSegments, trc__StopExportRecordedSegmentsResponse); }
+        /// Web service synchronous operation 'StopExportRecordedSegments' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int StopExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__StopExportRecordedSegments *trc__StopExportRecordedSegments, _trc__StopExportRecordedSegmentsResponse &trc__StopExportRecordedSegmentsResponse) { return this->send_StopExportRecordedSegments(soap_endpoint_url, soap_action, trc__StopExportRecordedSegments) || this->recv_StopExportRecordedSegments(trc__StopExportRecordedSegmentsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_StopExportRecordedSegments' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_StopExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__StopExportRecordedSegments *trc__StopExportRecordedSegments);
+        /// Web service asynchronous operation 'recv_StopExportRecordedSegments' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_StopExportRecordedSegments(_trc__StopExportRecordedSegmentsResponse &trc__StopExportRecordedSegmentsResponse);
     };
 #endif

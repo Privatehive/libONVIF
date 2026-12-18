@@ -540,6 +540,15 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         /// Web service asynchronous operation 'recv_AddAudioClip' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_AddAudioClip(_tr2__AddAudioClipResponse &tr2__AddAudioClipResponse);
         //
+        /// Web service synchronous operation 'AddTTSAudioClip' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int AddTTSAudioClip(_tr2__AddTTSAudioClip *tr2__AddTTSAudioClip, _tr2__AddTTSAudioClipResponse &tr2__AddTTSAudioClipResponse) { return this->AddTTSAudioClip(NULL, NULL, tr2__AddTTSAudioClip, tr2__AddTTSAudioClipResponse); }
+        /// Web service synchronous operation 'AddTTSAudioClip' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int AddTTSAudioClip(const char *soap_endpoint_url, const char *soap_action, _tr2__AddTTSAudioClip *tr2__AddTTSAudioClip, _tr2__AddTTSAudioClipResponse &tr2__AddTTSAudioClipResponse) { return this->send_AddTTSAudioClip(soap_endpoint_url, soap_action, tr2__AddTTSAudioClip) || this->recv_AddTTSAudioClip(tr2__AddTTSAudioClipResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_AddTTSAudioClip' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_AddTTSAudioClip(const char *soap_endpoint_url, const char *soap_action, _tr2__AddTTSAudioClip *tr2__AddTTSAudioClip);
+        /// Web service asynchronous operation 'recv_AddTTSAudioClip' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_AddTTSAudioClip(_tr2__AddTTSAudioClipResponse &tr2__AddTTSAudioClipResponse);
+        //
         /// Web service synchronous operation 'SetAudioClip' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
         virtual int SetAudioClip(_tr2__SetAudioClip *tr2__SetAudioClip, _tr2__SetAudioClipResponse &tr2__SetAudioClipResponse) { return this->SetAudioClip(NULL, NULL, tr2__SetAudioClip, tr2__SetAudioClipResponse); }
         /// Web service synchronous operation 'SetAudioClip' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
@@ -575,5 +584,32 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         virtual int send_GetPlayingAudioClips(const char *soap_endpoint_url, const char *soap_action, _tr2__GetPlayingAudioClips *tr2__GetPlayingAudioClips);
         /// Web service asynchronous operation 'recv_GetPlayingAudioClips' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_GetPlayingAudioClips(_tr2__GetPlayingAudioClipsResponse &tr2__GetPlayingAudioClipsResponse);
+        //
+        /// Web service synchronous operation 'GetMulticastAudioDecoderConfigurations' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurations(_tr2__GetMulticastAudioDecoderConfigurations *tr2__GetMulticastAudioDecoderConfigurations, _tr2__GetMulticastAudioDecoderConfigurationsResponse &tr2__GetMulticastAudioDecoderConfigurationsResponse) { return this->GetMulticastAudioDecoderConfigurations(NULL, NULL, tr2__GetMulticastAudioDecoderConfigurations, tr2__GetMulticastAudioDecoderConfigurationsResponse); }
+        /// Web service synchronous operation 'GetMulticastAudioDecoderConfigurations' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurations(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurations *tr2__GetMulticastAudioDecoderConfigurations, _tr2__GetMulticastAudioDecoderConfigurationsResponse &tr2__GetMulticastAudioDecoderConfigurationsResponse) { return this->send_GetMulticastAudioDecoderConfigurations(soap_endpoint_url, soap_action, tr2__GetMulticastAudioDecoderConfigurations) || this->recv_GetMulticastAudioDecoderConfigurations(tr2__GetMulticastAudioDecoderConfigurationsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_GetMulticastAudioDecoderConfigurations' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_GetMulticastAudioDecoderConfigurations(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurations *tr2__GetMulticastAudioDecoderConfigurations);
+        /// Web service asynchronous operation 'recv_GetMulticastAudioDecoderConfigurations' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_GetMulticastAudioDecoderConfigurations(_tr2__GetMulticastAudioDecoderConfigurationsResponse &tr2__GetMulticastAudioDecoderConfigurationsResponse);
+        //
+        /// Web service synchronous operation 'GetMulticastAudioDecoderConfigurationOptions' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurationOptions(_tr2__GetMulticastAudioDecoderConfigurationOptions *tr2__GetMulticastAudioDecoderConfigurationOptions, _tr2__GetMulticastAudioDecoderConfigurationOptionsResponse &tr2__GetMulticastAudioDecoderConfigurationOptionsResponse) { return this->GetMulticastAudioDecoderConfigurationOptions(NULL, NULL, tr2__GetMulticastAudioDecoderConfigurationOptions, tr2__GetMulticastAudioDecoderConfigurationOptionsResponse); }
+        /// Web service synchronous operation 'GetMulticastAudioDecoderConfigurationOptions' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurationOptions(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurationOptions *tr2__GetMulticastAudioDecoderConfigurationOptions, _tr2__GetMulticastAudioDecoderConfigurationOptionsResponse &tr2__GetMulticastAudioDecoderConfigurationOptionsResponse) { return this->send_GetMulticastAudioDecoderConfigurationOptions(soap_endpoint_url, soap_action, tr2__GetMulticastAudioDecoderConfigurationOptions) || this->recv_GetMulticastAudioDecoderConfigurationOptions(tr2__GetMulticastAudioDecoderConfigurationOptionsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_GetMulticastAudioDecoderConfigurationOptions' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_GetMulticastAudioDecoderConfigurationOptions(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurationOptions *tr2__GetMulticastAudioDecoderConfigurationOptions);
+        /// Web service asynchronous operation 'recv_GetMulticastAudioDecoderConfigurationOptions' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_GetMulticastAudioDecoderConfigurationOptions(_tr2__GetMulticastAudioDecoderConfigurationOptionsResponse &tr2__GetMulticastAudioDecoderConfigurationOptionsResponse);
+        //
+        /// Web service synchronous operation 'SetMulticastAudioDecoderConfiguration' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int SetMulticastAudioDecoderConfiguration(_tr2__SetMulticastAudioDecoderConfiguration *tr2__SetMulticastAudioDecoderConfiguration, tr2__SetConfigurationResponse &tr2__SetMulticastAudioDecoderConfigurationResponse) { return this->SetMulticastAudioDecoderConfiguration(NULL, NULL, tr2__SetMulticastAudioDecoderConfiguration, tr2__SetMulticastAudioDecoderConfigurationResponse); }
+        /// Web service synchronous operation 'SetMulticastAudioDecoderConfiguration' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int SetMulticastAudioDecoderConfiguration(const char *soap_endpoint_url, const char *soap_action, _tr2__SetMulticastAudioDecoderConfiguration *tr2__SetMulticastAudioDecoderConfiguration, tr2__SetConfigurationResponse &tr2__SetMulticastAudioDecoderConfigurationResponse) { return this->send_SetMulticastAudioDecoderConfiguration(soap_endpoint_url, soap_action, tr2__SetMulticastAudioDecoderConfiguration) || this->recv_SetMulticastAudioDecoderConfiguration(tr2__SetMulticastAudioDecoderConfigurationResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_SetMulticastAudioDecoderConfiguration' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_SetMulticastAudioDecoderConfiguration(const char *soap_endpoint_url, const char *soap_action, _tr2__SetMulticastAudioDecoderConfiguration *tr2__SetMulticastAudioDecoderConfiguration);
+        /// Web service asynchronous operation 'recv_SetMulticastAudioDecoderConfiguration' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_SetMulticastAudioDecoderConfiguration(tr2__SetConfigurationResponse &tr2__SetMulticastAudioDecoderConfigurationResponse);
     };
 #endif

@@ -81,12 +81,10 @@ void Media2BindingProxy::Media2BindingProxy_init(soap_mode imode, soap_mode omod
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -3018,6 +3016,61 @@ int Media2BindingProxy::recv_AddAudioClip(_tr2__AddAudioClipResponse &tr2__AddAu
 	return soap_closesock(soap);
 }
 
+int Media2BindingProxy::send_AddTTSAudioClip(const char *soap_endpoint_url, const char *soap_action, _tr2__AddTTSAudioClip *tr2__AddTTSAudioClip)
+{
+	struct __tr2__AddTTSAudioClip soap_tmp___tr2__AddTTSAudioClip;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver20/media/wsdl/AddTTSAudioClip";
+	soap_tmp___tr2__AddTTSAudioClip.tr2__AddTTSAudioClip = tr2__AddTTSAudioClip;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tr2__AddTTSAudioClip(soap, &soap_tmp___tr2__AddTTSAudioClip);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tr2__AddTTSAudioClip(soap, &soap_tmp___tr2__AddTTSAudioClip, "-tr2:AddTTSAudioClip", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tr2__AddTTSAudioClip(soap, &soap_tmp___tr2__AddTTSAudioClip, "-tr2:AddTTSAudioClip", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int Media2BindingProxy::recv_AddTTSAudioClip(_tr2__AddTTSAudioClipResponse &tr2__AddTTSAudioClipResponse)
+{
+	tr2__AddTTSAudioClipResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tr2__AddTTSAudioClipResponse.soap_get(soap, "tr2:AddTTSAudioClipResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
 int Media2BindingProxy::send_SetAudioClip(const char *soap_endpoint_url, const char *soap_action, _tr2__SetAudioClip *tr2__SetAudioClip)
 {
 	struct __tr2__SetAudioClip soap_tmp___tr2__SetAudioClip;
@@ -3229,6 +3282,171 @@ int Media2BindingProxy::recv_GetPlayingAudioClips(_tr2__GetPlayingAudioClipsResp
 	 || soap_body_begin_in(soap))
 		return soap_closesock(soap);
 	tr2__GetPlayingAudioClipsResponse.soap_get(soap, "tr2:GetPlayingAudioClipsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int Media2BindingProxy::send_GetMulticastAudioDecoderConfigurations(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurations *tr2__GetMulticastAudioDecoderConfigurations)
+{
+	struct __tr2__GetMulticastAudioDecoderConfigurations soap_tmp___tr2__GetMulticastAudioDecoderConfigurations;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver20/media/wsdl/GetMulticastAudioDecoderConfigurations";
+	soap_tmp___tr2__GetMulticastAudioDecoderConfigurations.tr2__GetMulticastAudioDecoderConfigurations = tr2__GetMulticastAudioDecoderConfigurations;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tr2__GetMulticastAudioDecoderConfigurations(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurations);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tr2__GetMulticastAudioDecoderConfigurations(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurations, "-tr2:GetMulticastAudioDecoderConfigurations", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tr2__GetMulticastAudioDecoderConfigurations(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurations, "-tr2:GetMulticastAudioDecoderConfigurations", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int Media2BindingProxy::recv_GetMulticastAudioDecoderConfigurations(_tr2__GetMulticastAudioDecoderConfigurationsResponse &tr2__GetMulticastAudioDecoderConfigurationsResponse)
+{
+	tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_get(soap, "tr2:GetMulticastAudioDecoderConfigurationsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int Media2BindingProxy::send_GetMulticastAudioDecoderConfigurationOptions(const char *soap_endpoint_url, const char *soap_action, _tr2__GetMulticastAudioDecoderConfigurationOptions *tr2__GetMulticastAudioDecoderConfigurationOptions)
+{
+	struct __tr2__GetMulticastAudioDecoderConfigurationOptions soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver20/media/wsdl/GetMulticastAudioDecoderConfigurationOptions";
+	soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions.tr2__GetMulticastAudioDecoderConfigurationOptions = tr2__GetMulticastAudioDecoderConfigurationOptions;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions, "-tr2:GetMulticastAudioDecoderConfigurationOptions", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions, "-tr2:GetMulticastAudioDecoderConfigurationOptions", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int Media2BindingProxy::recv_GetMulticastAudioDecoderConfigurationOptions(_tr2__GetMulticastAudioDecoderConfigurationOptionsResponse &tr2__GetMulticastAudioDecoderConfigurationOptionsResponse)
+{
+	tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_get(soap, "tr2:GetMulticastAudioDecoderConfigurationOptionsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int Media2BindingProxy::send_SetMulticastAudioDecoderConfiguration(const char *soap_endpoint_url, const char *soap_action, _tr2__SetMulticastAudioDecoderConfiguration *tr2__SetMulticastAudioDecoderConfiguration)
+{
+	struct __tr2__SetMulticastAudioDecoderConfiguration soap_tmp___tr2__SetMulticastAudioDecoderConfiguration;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver20/media/wsdl/SetMulticastAudioDecoderConfiguration";
+	soap_tmp___tr2__SetMulticastAudioDecoderConfiguration.tr2__SetMulticastAudioDecoderConfiguration = tr2__SetMulticastAudioDecoderConfiguration;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tr2__SetMulticastAudioDecoderConfiguration(soap, &soap_tmp___tr2__SetMulticastAudioDecoderConfiguration);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tr2__SetMulticastAudioDecoderConfiguration(soap, &soap_tmp___tr2__SetMulticastAudioDecoderConfiguration, "-tr2:SetMulticastAudioDecoderConfiguration", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tr2__SetMulticastAudioDecoderConfiguration(soap, &soap_tmp___tr2__SetMulticastAudioDecoderConfiguration, "-tr2:SetMulticastAudioDecoderConfiguration", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int Media2BindingProxy::recv_SetMulticastAudioDecoderConfiguration(tr2__SetConfigurationResponse &tr2__SetMulticastAudioDecoderConfigurationResponse)
+{
+	tr2__SetMulticastAudioDecoderConfigurationResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tr2__SetMulticastAudioDecoderConfigurationResponse.soap_get(soap, "tr2:SetMulticastAudioDecoderConfigurationResponse", NULL);
 	if (soap->error)
 		return soap_recv_fault(soap, 0);
 	if (soap_body_end_in(soap)

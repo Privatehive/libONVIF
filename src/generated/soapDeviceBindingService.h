@@ -181,6 +181,15 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         /// Web service operation 'SetUser' implementation, should return SOAP_OK or error code
         virtual int SetUser(_tds__SetUser *tds__SetUser, _tds__SetUserResponse &tds__SetUserResponse) SOAP_PURE_VIRTUAL;
         //
+        /// Web service operation 'GetUserRoles' implementation, should return SOAP_OK or error code
+        virtual int GetUserRoles(_tds__GetUserRoles *tds__GetUserRoles, _tds__GetUserRolesResponse &tds__GetUserRolesResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'SetUserRole' implementation, should return SOAP_OK or error code
+        virtual int SetUserRole(_tds__SetUserRole *tds__SetUserRole, _tds__SetUserRoleResponse &tds__SetUserRoleResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'DeleteUserRole' implementation, should return SOAP_OK or error code
+        virtual int DeleteUserRole(_tds__DeleteUserRole *tds__DeleteUserRole, _tds__DeleteUserRoleResponse &tds__DeleteUserRoleResponse) SOAP_PURE_VIRTUAL;
+        //
         /// Web service operation 'GetWsdlUrl' implementation, should return SOAP_OK or error code
         virtual int GetWsdlUrl(_tds__GetWsdlUrl *tds__GetWsdlUrl, _tds__GetWsdlUrlResponse &tds__GetWsdlUrlResponse) SOAP_PURE_VIRTUAL;
         //
@@ -363,6 +372,9 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         //
         /// Web service operation 'StartFirmwareUpgrade' implementation, should return SOAP_OK or error code
         virtual int StartFirmwareUpgrade(_tds__StartFirmwareUpgrade *tds__StartFirmwareUpgrade, _tds__StartFirmwareUpgradeResponse &tds__StartFirmwareUpgradeResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'UpgradeFirmware' implementation, should return SOAP_OK or error code
+        virtual int UpgradeFirmware(_tds__UpgradeFirmware *tds__UpgradeFirmware, _tds__UpgradeFirmwareResponse &tds__UpgradeFirmwareResponse) SOAP_PURE_VIRTUAL;
         //
         /// Web service operation 'StartSystemRestore' implementation, should return SOAP_OK or error code
         virtual int StartSystemRestore(_tds__StartSystemRestore *tds__StartSystemRestore, _tds__StartSystemRestoreResponse &tds__StartSystemRestoreResponse) SOAP_PURE_VIRTUAL;

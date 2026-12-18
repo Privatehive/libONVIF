@@ -81,12 +81,10 @@ void SearchBindingProxy::SearchBindingProxy_init(soap_mode imode, soap_mode omod
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -974,6 +972,226 @@ int SearchBindingProxy::recv_GetMetadataSearchResults(_tse__GetMetadataSearchRes
 	 || soap_body_begin_in(soap))
 		return soap_closesock(soap);
 	tse__GetMetadataSearchResultsResponse.soap_get(soap, "tse:GetMetadataSearchResultsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int SearchBindingProxy::send_SearchImageByNL(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByNLRequest *tse__SearchImageByNLRequest)
+{
+	struct __tse__SearchImageByNL soap_tmp___tse__SearchImageByNL;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/search/wsdl/SearchImageByNL";
+	soap_tmp___tse__SearchImageByNL.tse__SearchImageByNLRequest = tse__SearchImageByNLRequest;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tse__SearchImageByNL(soap, &soap_tmp___tse__SearchImageByNL);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tse__SearchImageByNL(soap, &soap_tmp___tse__SearchImageByNL, "-tse:SearchImageByNL", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tse__SearchImageByNL(soap, &soap_tmp___tse__SearchImageByNL, "-tse:SearchImageByNL", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int SearchBindingProxy::recv_SearchImageByNL(_tse__SearchImageByNLResponse &tse__SearchImageByNLResponse)
+{
+	tse__SearchImageByNLResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tse__SearchImageByNLResponse.soap_get(soap, "tse:SearchImageByNLResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int SearchBindingProxy::send_GetNLSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetNLSearchResultsRequest *tse__GetNLSearchResultsRequest)
+{
+	struct __tse__GetNLSearchResults soap_tmp___tse__GetNLSearchResults;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/search/wsdl/GetNLSearchResults";
+	soap_tmp___tse__GetNLSearchResults.tse__GetNLSearchResultsRequest = tse__GetNLSearchResultsRequest;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tse__GetNLSearchResults(soap, &soap_tmp___tse__GetNLSearchResults);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tse__GetNLSearchResults(soap, &soap_tmp___tse__GetNLSearchResults, "-tse:GetNLSearchResults", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tse__GetNLSearchResults(soap, &soap_tmp___tse__GetNLSearchResults, "-tse:GetNLSearchResults", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int SearchBindingProxy::recv_GetNLSearchResults(_tse__GetNLSearchResultsResponse &tse__GetNLSearchResultsResponse)
+{
+	tse__GetNLSearchResultsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tse__GetNLSearchResultsResponse.soap_get(soap, "tse:GetNLSearchResultsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int SearchBindingProxy::send_SearchImageByImage(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByImageRequest *tse__SearchImageByImageRequest)
+{
+	struct __tse__SearchImageByImage soap_tmp___tse__SearchImageByImage;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/search/wsdl/SearchImageByImage";
+	soap_tmp___tse__SearchImageByImage.tse__SearchImageByImageRequest = tse__SearchImageByImageRequest;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tse__SearchImageByImage(soap, &soap_tmp___tse__SearchImageByImage);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tse__SearchImageByImage(soap, &soap_tmp___tse__SearchImageByImage, "-tse:SearchImageByImage", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tse__SearchImageByImage(soap, &soap_tmp___tse__SearchImageByImage, "-tse:SearchImageByImage", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int SearchBindingProxy::recv_SearchImageByImage(_tse__SearchImageByImageResponse &tse__SearchImageByImageResponse)
+{
+	tse__SearchImageByImageResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tse__SearchImageByImageResponse.soap_get(soap, "tse:SearchImageByImageResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int SearchBindingProxy::send_GetImageSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetImageSearchResultsRequest *tse__GetImageSearchResultsRequest)
+{
+	struct __tse__GetImageSearchResults soap_tmp___tse__GetImageSearchResults;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/search/wsdl/GetImageSearchResults";
+	soap_tmp___tse__GetImageSearchResults.tse__GetImageSearchResultsRequest = tse__GetImageSearchResultsRequest;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tse__GetImageSearchResults(soap, &soap_tmp___tse__GetImageSearchResults);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tse__GetImageSearchResults(soap, &soap_tmp___tse__GetImageSearchResults, "-tse:GetImageSearchResults", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tse__GetImageSearchResults(soap, &soap_tmp___tse__GetImageSearchResults, "-tse:GetImageSearchResults", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int SearchBindingProxy::recv_GetImageSearchResults(_tse__GetImageSearchResultsResponse &tse__GetImageSearchResultsResponse)
+{
+	tse__GetImageSearchResultsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tse__GetImageSearchResultsResponse.soap_get(soap, "tse:GetImageSearchResultsResponse", NULL);
 	if (soap->error)
 		return soap_recv_fault(soap, 0);
 	if (soap_body_end_in(soap)

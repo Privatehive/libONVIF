@@ -58,12 +58,10 @@ void SearchBindingService::SearchBindingService_init(soap_mode imode, soap_mode 
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -289,6 +287,10 @@ static int serve___tse__GetSearchState(struct soap*, SearchBindingService*);
 static int serve___tse__EndSearch(struct soap*, SearchBindingService*);
 static int serve___tse__FindMetadata(struct soap*, SearchBindingService*);
 static int serve___tse__GetMetadataSearchResults(struct soap*, SearchBindingService*);
+static int serve___tse__SearchImageByNL(struct soap*, SearchBindingService*);
+static int serve___tse__GetNLSearchResults(struct soap*, SearchBindingService*);
+static int serve___tse__SearchImageByImage(struct soap*, SearchBindingService*);
+static int serve___tse__GetImageSearchResults(struct soap*, SearchBindingService*);
 
 int SearchBindingService::dispatch()
 {	return dispatch(this->soap);
@@ -299,8 +301,8 @@ int SearchBindingService::dispatch(struct soap* soap)
 	SearchBindingService_init(soap->imode, soap->omode);
 	if (soap->action)
 	{
-		const char *soap_action[] = { "http://www.onvif.org/ver10/search/wsdl/EndSearch", "http://www.onvif.org/ver10/search/wsdl/FindEvents", "http://www.onvif.org/ver10/search/wsdl/FindMetadata", "http://www.onvif.org/ver10/search/wsdl/FindPTZPosition", "http://www.onvif.org/ver10/search/wsdl/FindRecordings", "http://www.onvif.org/ver10/search/wsdl/GetEventSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetMediaAttributes", "http://www.onvif.org/ver10/search/wsdl/GetMetadataSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetPTZPositionSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetRecordingInformation", "http://www.onvif.org/ver10/search/wsdl/GetRecordingSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetRecordingSummary", "http://www.onvif.org/ver10/search/wsdl/GetSearchState", "http://www.onvif.org/ver10/search/wsdl/GetServiceCapabilities",  };
-		switch (soap_binary_search_string(soap_action, 14, soap->action))
+		const char *soap_action[] = { "http://www.onvif.org/ver10/search/wsdl/EndSearch", "http://www.onvif.org/ver10/search/wsdl/FindEvents", "http://www.onvif.org/ver10/search/wsdl/FindMetadata", "http://www.onvif.org/ver10/search/wsdl/FindPTZPosition", "http://www.onvif.org/ver10/search/wsdl/FindRecordings", "http://www.onvif.org/ver10/search/wsdl/GetEventSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetImageSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetMediaAttributes", "http://www.onvif.org/ver10/search/wsdl/GetMetadataSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetNLSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetPTZPositionSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetRecordingInformation", "http://www.onvif.org/ver10/search/wsdl/GetRecordingSearchResults", "http://www.onvif.org/ver10/search/wsdl/GetRecordingSummary", "http://www.onvif.org/ver10/search/wsdl/GetSearchState", "http://www.onvif.org/ver10/search/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver10/search/wsdl/SearchImageByImage", "http://www.onvif.org/ver10/search/wsdl/SearchImageByNL",  };
+		switch (soap_binary_search_string(soap_action, 18, soap->action))
 		{
 			case 0:	
 				return serve___tse__EndSearch(soap, this);
@@ -315,21 +317,29 @@ int SearchBindingService::dispatch(struct soap* soap)
 			case 5:	
 				return serve___tse__GetEventSearchResults(soap, this);
 			case 6:	
-				return serve___tse__GetMediaAttributes(soap, this);
+				return serve___tse__GetImageSearchResults(soap, this);
 			case 7:	
-				return serve___tse__GetMetadataSearchResults(soap, this);
+				return serve___tse__GetMediaAttributes(soap, this);
 			case 8:	
-				return serve___tse__GetPTZPositionSearchResults(soap, this);
+				return serve___tse__GetMetadataSearchResults(soap, this);
 			case 9:	
-				return serve___tse__GetRecordingInformation(soap, this);
+				return serve___tse__GetNLSearchResults(soap, this);
 			case 10:	
-				return serve___tse__GetRecordingSearchResults(soap, this);
+				return serve___tse__GetPTZPositionSearchResults(soap, this);
 			case 11:	
-				return serve___tse__GetRecordingSummary(soap, this);
+				return serve___tse__GetRecordingInformation(soap, this);
 			case 12:	
-				return serve___tse__GetSearchState(soap, this);
+				return serve___tse__GetRecordingSearchResults(soap, this);
 			case 13:	
+				return serve___tse__GetRecordingSummary(soap, this);
+			case 14:	
+				return serve___tse__GetSearchState(soap, this);
+			case 15:	
 				return serve___tse__GetServiceCapabilities(soap, this);
+			case 16:	
+				return serve___tse__SearchImageByImage(soap, this);
+			case 17:	
+				return serve___tse__SearchImageByNL(soap, this);
 		}
 	}
 	(void)soap_peek_element(soap);
@@ -361,6 +371,14 @@ int SearchBindingService::dispatch(struct soap* soap)
 		return serve___tse__FindMetadata(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tse:GetMetadataSearchResults"))
 		return serve___tse__GetMetadataSearchResults(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tse:SearchImageByNLRequest"))
+		return serve___tse__SearchImageByNL(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tse:GetNLSearchResultsRequest"))
+		return serve___tse__GetNLSearchResults(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tse:SearchImageByImageRequest"))
+		return serve___tse__SearchImageByImage(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tse:GetImageSearchResultsRequest"))
+		return serve___tse__GetImageSearchResults(soap, this);
 	return soap->error = SOAP_NO_METHOD;
 }
 
@@ -931,6 +949,170 @@ static int serve___tse__GetMetadataSearchResults(struct soap *soap, SearchBindin
 	 || soap_putheader(soap)
 	 || soap_body_begin_out(soap)
 	 || tse__GetMetadataSearchResultsResponse.soap_put(soap, "tse:GetMetadataSearchResultsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tse__SearchImageByNL(struct soap *soap, SearchBindingService *service)
+{	struct __tse__SearchImageByNL soap_tmp___tse__SearchImageByNL;
+	_tse__SearchImageByNLResponse tse__SearchImageByNLResponse;
+	tse__SearchImageByNLResponse.soap_default(soap);
+	soap_default___tse__SearchImageByNL(soap, &soap_tmp___tse__SearchImageByNL);
+	if (!soap_get___tse__SearchImageByNL(soap, &soap_tmp___tse__SearchImageByNL, "-tse:SearchImageByNL", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->SearchImageByNL(soap_tmp___tse__SearchImageByNL.tse__SearchImageByNLRequest, tse__SearchImageByNLResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tse__SearchImageByNLResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tse__SearchImageByNLResponse.soap_put(soap, "tse:SearchImageByNLResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tse__SearchImageByNLResponse.soap_put(soap, "tse:SearchImageByNLResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tse__GetNLSearchResults(struct soap *soap, SearchBindingService *service)
+{	struct __tse__GetNLSearchResults soap_tmp___tse__GetNLSearchResults;
+	_tse__GetNLSearchResultsResponse tse__GetNLSearchResultsResponse;
+	tse__GetNLSearchResultsResponse.soap_default(soap);
+	soap_default___tse__GetNLSearchResults(soap, &soap_tmp___tse__GetNLSearchResults);
+	if (!soap_get___tse__GetNLSearchResults(soap, &soap_tmp___tse__GetNLSearchResults, "-tse:GetNLSearchResults", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->GetNLSearchResults(soap_tmp___tse__GetNLSearchResults.tse__GetNLSearchResultsRequest, tse__GetNLSearchResultsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tse__GetNLSearchResultsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tse__GetNLSearchResultsResponse.soap_put(soap, "tse:GetNLSearchResultsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tse__GetNLSearchResultsResponse.soap_put(soap, "tse:GetNLSearchResultsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tse__SearchImageByImage(struct soap *soap, SearchBindingService *service)
+{	struct __tse__SearchImageByImage soap_tmp___tse__SearchImageByImage;
+	_tse__SearchImageByImageResponse tse__SearchImageByImageResponse;
+	tse__SearchImageByImageResponse.soap_default(soap);
+	soap_default___tse__SearchImageByImage(soap, &soap_tmp___tse__SearchImageByImage);
+	if (!soap_get___tse__SearchImageByImage(soap, &soap_tmp___tse__SearchImageByImage, "-tse:SearchImageByImage", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->SearchImageByImage(soap_tmp___tse__SearchImageByImage.tse__SearchImageByImageRequest, tse__SearchImageByImageResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tse__SearchImageByImageResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tse__SearchImageByImageResponse.soap_put(soap, "tse:SearchImageByImageResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tse__SearchImageByImageResponse.soap_put(soap, "tse:SearchImageByImageResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tse__GetImageSearchResults(struct soap *soap, SearchBindingService *service)
+{	struct __tse__GetImageSearchResults soap_tmp___tse__GetImageSearchResults;
+	_tse__GetImageSearchResultsResponse tse__GetImageSearchResultsResponse;
+	tse__GetImageSearchResultsResponse.soap_default(soap);
+	soap_default___tse__GetImageSearchResults(soap, &soap_tmp___tse__GetImageSearchResults);
+	if (!soap_get___tse__GetImageSearchResults(soap, &soap_tmp___tse__GetImageSearchResults, "-tse:GetImageSearchResults", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->GetImageSearchResults(soap_tmp___tse__GetImageSearchResults.tse__GetImageSearchResultsRequest, tse__GetImageSearchResultsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tse__GetImageSearchResultsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tse__GetImageSearchResultsResponse.soap_put(soap, "tse:GetImageSearchResultsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tse__GetImageSearchResultsResponse.soap_put(soap, "tse:GetImageSearchResultsResponse", "")
 	 || soap_body_end_out(soap)
 	 || soap_envelope_end_out(soap)
 	 || soap_end_send(soap))

@@ -2434,8 +2434,12 @@ const char *xenc_rsaesURI = "http://www.w3.org/2001/04/xmlenc#rsa-oaep-mgf1p";
 
 const char *wsse_URI = SOAP_NAMESPACE_OF_wsse;
 const char *wsu_URI = SOAP_NAMESPACE_OF_wsu;
+#ifdef SOAP_NAMESPACE_OF_saml1
 const char *saml1_URI = SOAP_NAMESPACE_OF_saml1;
+#endif
+#ifdef SOAP_NAMESPACE_OF_saml2
 const char *saml2_URI = SOAP_NAMESPACE_OF_saml2;
+#endif
 const char *xenc_URI = "http://www.w3.org/2001/04/xmlenc#";
 const char *ds_URI = "http://www.w3.org/2000/09/xmldsig#";
 const char *c14n_URI = "http://www.w3.org/TR/2001/REC-xml-c14n-20010315";

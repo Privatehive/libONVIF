@@ -138,5 +138,17 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         //
         /// Web service operation 'GetMetadataSearchResults' implementation, should return SOAP_OK or error code
         virtual int GetMetadataSearchResults(_tse__GetMetadataSearchResults *tse__GetMetadataSearchResults, _tse__GetMetadataSearchResultsResponse &tse__GetMetadataSearchResultsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'SearchImageByNL' implementation, should return SOAP_OK or error code
+        virtual int SearchImageByNL(_tse__SearchImageByNLRequest *tse__SearchImageByNLRequest, _tse__SearchImageByNLResponse &tse__SearchImageByNLResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'GetNLSearchResults' implementation, should return SOAP_OK or error code
+        virtual int GetNLSearchResults(_tse__GetNLSearchResultsRequest *tse__GetNLSearchResultsRequest, _tse__GetNLSearchResultsResponse &tse__GetNLSearchResultsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'SearchImageByImage' implementation, should return SOAP_OK or error code
+        virtual int SearchImageByImage(_tse__SearchImageByImageRequest *tse__SearchImageByImageRequest, _tse__SearchImageByImageResponse &tse__SearchImageByImageResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'GetImageSearchResults' implementation, should return SOAP_OK or error code
+        virtual int GetImageSearchResults(_tse__GetImageSearchResultsRequest *tse__GetImageSearchResultsRequest, _tse__GetImageSearchResultsResponse &tse__GetImageSearchResultsResponse) SOAP_PURE_VIRTUAL;
     };
 #endif

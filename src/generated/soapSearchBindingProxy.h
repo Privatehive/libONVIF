@@ -206,5 +206,41 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         virtual int send_GetMetadataSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetMetadataSearchResults *tse__GetMetadataSearchResults);
         /// Web service asynchronous operation 'recv_GetMetadataSearchResults' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_GetMetadataSearchResults(_tse__GetMetadataSearchResultsResponse &tse__GetMetadataSearchResultsResponse);
+        //
+        /// Web service synchronous operation 'SearchImageByNL' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int SearchImageByNL(_tse__SearchImageByNLRequest *tse__SearchImageByNLRequest, _tse__SearchImageByNLResponse &tse__SearchImageByNLResponse) { return this->SearchImageByNL(NULL, NULL, tse__SearchImageByNLRequest, tse__SearchImageByNLResponse); }
+        /// Web service synchronous operation 'SearchImageByNL' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int SearchImageByNL(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByNLRequest *tse__SearchImageByNLRequest, _tse__SearchImageByNLResponse &tse__SearchImageByNLResponse) { return this->send_SearchImageByNL(soap_endpoint_url, soap_action, tse__SearchImageByNLRequest) || this->recv_SearchImageByNL(tse__SearchImageByNLResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_SearchImageByNL' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_SearchImageByNL(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByNLRequest *tse__SearchImageByNLRequest);
+        /// Web service asynchronous operation 'recv_SearchImageByNL' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_SearchImageByNL(_tse__SearchImageByNLResponse &tse__SearchImageByNLResponse);
+        //
+        /// Web service synchronous operation 'GetNLSearchResults' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int GetNLSearchResults(_tse__GetNLSearchResultsRequest *tse__GetNLSearchResultsRequest, _tse__GetNLSearchResultsResponse &tse__GetNLSearchResultsResponse) { return this->GetNLSearchResults(NULL, NULL, tse__GetNLSearchResultsRequest, tse__GetNLSearchResultsResponse); }
+        /// Web service synchronous operation 'GetNLSearchResults' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int GetNLSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetNLSearchResultsRequest *tse__GetNLSearchResultsRequest, _tse__GetNLSearchResultsResponse &tse__GetNLSearchResultsResponse) { return this->send_GetNLSearchResults(soap_endpoint_url, soap_action, tse__GetNLSearchResultsRequest) || this->recv_GetNLSearchResults(tse__GetNLSearchResultsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_GetNLSearchResults' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_GetNLSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetNLSearchResultsRequest *tse__GetNLSearchResultsRequest);
+        /// Web service asynchronous operation 'recv_GetNLSearchResults' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_GetNLSearchResults(_tse__GetNLSearchResultsResponse &tse__GetNLSearchResultsResponse);
+        //
+        /// Web service synchronous operation 'SearchImageByImage' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int SearchImageByImage(_tse__SearchImageByImageRequest *tse__SearchImageByImageRequest, _tse__SearchImageByImageResponse &tse__SearchImageByImageResponse) { return this->SearchImageByImage(NULL, NULL, tse__SearchImageByImageRequest, tse__SearchImageByImageResponse); }
+        /// Web service synchronous operation 'SearchImageByImage' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int SearchImageByImage(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByImageRequest *tse__SearchImageByImageRequest, _tse__SearchImageByImageResponse &tse__SearchImageByImageResponse) { return this->send_SearchImageByImage(soap_endpoint_url, soap_action, tse__SearchImageByImageRequest) || this->recv_SearchImageByImage(tse__SearchImageByImageResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_SearchImageByImage' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_SearchImageByImage(const char *soap_endpoint_url, const char *soap_action, _tse__SearchImageByImageRequest *tse__SearchImageByImageRequest);
+        /// Web service asynchronous operation 'recv_SearchImageByImage' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_SearchImageByImage(_tse__SearchImageByImageResponse &tse__SearchImageByImageResponse);
+        //
+        /// Web service synchronous operation 'GetImageSearchResults' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int GetImageSearchResults(_tse__GetImageSearchResultsRequest *tse__GetImageSearchResultsRequest, _tse__GetImageSearchResultsResponse &tse__GetImageSearchResultsResponse) { return this->GetImageSearchResults(NULL, NULL, tse__GetImageSearchResultsRequest, tse__GetImageSearchResultsResponse); }
+        /// Web service synchronous operation 'GetImageSearchResults' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int GetImageSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetImageSearchResultsRequest *tse__GetImageSearchResultsRequest, _tse__GetImageSearchResultsResponse &tse__GetImageSearchResultsResponse) { return this->send_GetImageSearchResults(soap_endpoint_url, soap_action, tse__GetImageSearchResultsRequest) || this->recv_GetImageSearchResults(tse__GetImageSearchResultsResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_GetImageSearchResults' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_GetImageSearchResults(const char *soap_endpoint_url, const char *soap_action, _tse__GetImageSearchResultsRequest *tse__GetImageSearchResultsRequest);
+        /// Web service asynchronous operation 'recv_GetImageSearchResults' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_GetImageSearchResults(_tse__GetImageSearchResultsResponse &tse__GetImageSearchResultsResponse);
     };
 #endif

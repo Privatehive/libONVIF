@@ -81,12 +81,10 @@ void DeviceBindingProxy::DeviceBindingProxy_init(soap_mode imode, soap_mode omod
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -1744,6 +1742,171 @@ int DeviceBindingProxy::recv_SetUser(_tds__SetUserResponse &tds__SetUserResponse
 	 || soap_body_begin_in(soap))
 		return soap_closesock(soap);
 	tds__SetUserResponse.soap_get(soap, "tds:SetUserResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int DeviceBindingProxy::send_GetUserRoles(const char *soap_endpoint_url, const char *soap_action, _tds__GetUserRoles *tds__GetUserRoles)
+{
+	struct __tds__GetUserRoles soap_tmp___tds__GetUserRoles;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/device/wsdl/GetUserRoles";
+	soap_tmp___tds__GetUserRoles.tds__GetUserRoles = tds__GetUserRoles;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tds__GetUserRoles(soap, &soap_tmp___tds__GetUserRoles);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tds__GetUserRoles(soap, &soap_tmp___tds__GetUserRoles, "-tds:GetUserRoles", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tds__GetUserRoles(soap, &soap_tmp___tds__GetUserRoles, "-tds:GetUserRoles", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int DeviceBindingProxy::recv_GetUserRoles(_tds__GetUserRolesResponse &tds__GetUserRolesResponse)
+{
+	tds__GetUserRolesResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tds__GetUserRolesResponse.soap_get(soap, "tds:GetUserRolesResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int DeviceBindingProxy::send_SetUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__SetUserRole *tds__SetUserRole)
+{
+	struct __tds__SetUserRole soap_tmp___tds__SetUserRole;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/device/wsdl/SetUserRole";
+	soap_tmp___tds__SetUserRole.tds__SetUserRole = tds__SetUserRole;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tds__SetUserRole(soap, &soap_tmp___tds__SetUserRole);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tds__SetUserRole(soap, &soap_tmp___tds__SetUserRole, "-tds:SetUserRole", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tds__SetUserRole(soap, &soap_tmp___tds__SetUserRole, "-tds:SetUserRole", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int DeviceBindingProxy::recv_SetUserRole(_tds__SetUserRoleResponse &tds__SetUserRoleResponse)
+{
+	tds__SetUserRoleResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tds__SetUserRoleResponse.soap_get(soap, "tds:SetUserRoleResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int DeviceBindingProxy::send_DeleteUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__DeleteUserRole *tds__DeleteUserRole)
+{
+	struct __tds__DeleteUserRole soap_tmp___tds__DeleteUserRole;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/device/wsdl/DeleteUserRole";
+	soap_tmp___tds__DeleteUserRole.tds__DeleteUserRole = tds__DeleteUserRole;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tds__DeleteUserRole(soap, &soap_tmp___tds__DeleteUserRole);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tds__DeleteUserRole(soap, &soap_tmp___tds__DeleteUserRole, "-tds:DeleteUserRole", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tds__DeleteUserRole(soap, &soap_tmp___tds__DeleteUserRole, "-tds:DeleteUserRole", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int DeviceBindingProxy::recv_DeleteUserRole(_tds__DeleteUserRoleResponse &tds__DeleteUserRoleResponse)
+{
+	tds__DeleteUserRoleResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tds__DeleteUserRoleResponse.soap_get(soap, "tds:DeleteUserRoleResponse", NULL);
 	if (soap->error)
 		return soap_recv_fault(soap, 0);
 	if (soap_body_end_in(soap)
@@ -5099,6 +5262,61 @@ int DeviceBindingProxy::recv_StartFirmwareUpgrade(_tds__StartFirmwareUpgradeResp
 	 || soap_body_begin_in(soap))
 		return soap_closesock(soap);
 	tds__StartFirmwareUpgradeResponse.soap_get(soap, "tds:StartFirmwareUpgradeResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int DeviceBindingProxy::send_UpgradeFirmware(const char *soap_endpoint_url, const char *soap_action, _tds__UpgradeFirmware *tds__UpgradeFirmware)
+{
+	struct __tds__UpgradeFirmware soap_tmp___tds__UpgradeFirmware;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/device/wsdl/UpgradeFirmware";
+	soap_tmp___tds__UpgradeFirmware.tds__UpgradeFirmware = tds__UpgradeFirmware;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___tds__UpgradeFirmware(soap, &soap_tmp___tds__UpgradeFirmware);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___tds__UpgradeFirmware(soap, &soap_tmp___tds__UpgradeFirmware, "-tds:UpgradeFirmware", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___tds__UpgradeFirmware(soap, &soap_tmp___tds__UpgradeFirmware, "-tds:UpgradeFirmware", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int DeviceBindingProxy::recv_UpgradeFirmware(_tds__UpgradeFirmwareResponse &tds__UpgradeFirmwareResponse)
+{
+	tds__UpgradeFirmwareResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	tds__UpgradeFirmwareResponse.soap_get(soap, "tds:UpgradeFirmwareResponse", NULL);
 	if (soap->error)
 		return soap_recv_fault(soap, 0);
 	if (soap_body_end_in(soap)

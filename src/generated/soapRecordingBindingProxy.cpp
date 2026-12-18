@@ -81,12 +81,10 @@ void RecordingBindingProxy::RecordingBindingProxy_init(soap_mode imode, soap_mod
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -1414,6 +1412,171 @@ int RecordingBindingProxy::recv_OverrideSegmentDuration(_trc__OverrideSegmentDur
 	 || soap_body_begin_in(soap))
 		return soap_closesock(soap);
 	trc__OverrideSegmentDurationResponse.soap_get(soap, "trc:OverrideSegmentDurationResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int RecordingBindingProxy::send_ListRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ListRecordedSegments *trc__ListRecordedSegments)
+{
+	struct __trc__ListRecordedSegments soap_tmp___trc__ListRecordedSegments;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/recording/wsdl/ListRecordedSegments";
+	soap_tmp___trc__ListRecordedSegments.trc__ListRecordedSegments = trc__ListRecordedSegments;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___trc__ListRecordedSegments(soap, &soap_tmp___trc__ListRecordedSegments);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___trc__ListRecordedSegments(soap, &soap_tmp___trc__ListRecordedSegments, "-trc:ListRecordedSegments", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___trc__ListRecordedSegments(soap, &soap_tmp___trc__ListRecordedSegments, "-trc:ListRecordedSegments", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int RecordingBindingProxy::recv_ListRecordedSegments(_trc__ListRecordedSegmentsResponse &trc__ListRecordedSegmentsResponse)
+{
+	trc__ListRecordedSegmentsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	trc__ListRecordedSegmentsResponse.soap_get(soap, "trc:ListRecordedSegmentsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int RecordingBindingProxy::send_ExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__ExportRecordedSegments *trc__ExportRecordedSegments)
+{
+	struct __trc__ExportRecordedSegments soap_tmp___trc__ExportRecordedSegments;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/recording/wsdl/ExportRecordedSegments";
+	soap_tmp___trc__ExportRecordedSegments.trc__ExportRecordedSegments = trc__ExportRecordedSegments;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___trc__ExportRecordedSegments(soap, &soap_tmp___trc__ExportRecordedSegments);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___trc__ExportRecordedSegments(soap, &soap_tmp___trc__ExportRecordedSegments, "-trc:ExportRecordedSegments", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___trc__ExportRecordedSegments(soap, &soap_tmp___trc__ExportRecordedSegments, "-trc:ExportRecordedSegments", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int RecordingBindingProxy::recv_ExportRecordedSegments(_trc__ExportRecordedSegmentsResponse &trc__ExportRecordedSegmentsResponse)
+{
+	trc__ExportRecordedSegmentsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	trc__ExportRecordedSegmentsResponse.soap_get(soap, "trc:ExportRecordedSegmentsResponse", NULL);
+	if (soap->error)
+		return soap_recv_fault(soap, 0);
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap_closesock(soap);
+	return soap_closesock(soap);
+}
+
+int RecordingBindingProxy::send_StopExportRecordedSegments(const char *soap_endpoint_url, const char *soap_action, _trc__StopExportRecordedSegments *trc__StopExportRecordedSegments)
+{
+	struct __trc__StopExportRecordedSegments soap_tmp___trc__StopExportRecordedSegments;
+	if (soap_endpoint_url != NULL)
+		soap_endpoint = soap_endpoint_url;
+	if (soap_action == NULL)
+		soap_action = "http://www.onvif.org/ver10/recording/wsdl/StopExportRecordedSegments";
+	soap_tmp___trc__StopExportRecordedSegments.trc__StopExportRecordedSegments = trc__StopExportRecordedSegments;
+	soap_begin(soap);
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	soap_serialize___trc__StopExportRecordedSegments(soap, &soap_tmp___trc__StopExportRecordedSegments);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || soap_put___trc__StopExportRecordedSegments(soap, &soap_tmp___trc__StopExportRecordedSegments, "-trc:StopExportRecordedSegments", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	}
+	if (soap_end_count(soap))
+		return soap->error;
+	if (soap_connect(soap, soap_endpoint, soap_action)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || soap_put___trc__StopExportRecordedSegments(soap, &soap_tmp___trc__StopExportRecordedSegments, "-trc:StopExportRecordedSegments", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap_closesock(soap);
+	return SOAP_OK;
+}
+
+int RecordingBindingProxy::recv_StopExportRecordedSegments(_trc__StopExportRecordedSegmentsResponse &trc__StopExportRecordedSegmentsResponse)
+{
+	trc__StopExportRecordedSegmentsResponse.soap_default(soap);
+	if (soap_begin_recv(soap)
+	 || soap_envelope_begin_in(soap)
+	 || soap_recv_header(soap)
+	 || soap_body_begin_in(soap))
+		return soap_closesock(soap);
+	trc__StopExportRecordedSegmentsResponse.soap_get(soap, "trc:StopExportRecordedSegmentsResponse", NULL);
 	if (soap->error)
 		return soap_recv_fault(soap, 0);
 	if (soap_body_end_in(soap)

@@ -58,12 +58,10 @@ void RecordingBindingService::RecordingBindingService_init(soap_mode imode, soap
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -297,6 +295,9 @@ static int serve___trc__ExportRecordedData(struct soap*, RecordingBindingService
 static int serve___trc__StopExportRecordedData(struct soap*, RecordingBindingService*);
 static int serve___trc__GetExportRecordedDataState(struct soap*, RecordingBindingService*);
 static int serve___trc__OverrideSegmentDuration(struct soap*, RecordingBindingService*);
+static int serve___trc__ListRecordedSegments(struct soap*, RecordingBindingService*);
+static int serve___trc__ExportRecordedSegments(struct soap*, RecordingBindingService*);
+static int serve___trc__StopExportRecordedSegments(struct soap*, RecordingBindingService*);
 
 int RecordingBindingService::dispatch()
 {	return dispatch(this->soap);
@@ -307,8 +308,8 @@ int RecordingBindingService::dispatch(struct soap* soap)
 	RecordingBindingService_init(soap->imode, soap->omode);
 	if (soap->action)
 	{
-		const char *soap_action[] = { "http://www.onvif.org/ver10/recording/wsdl/CreateRecording", "http://www.onvif.org/ver10/recording/wsdl/CreateRecordingJob", "http://www.onvif.org/ver10/recording/wsdl/CreateTrack", "http://www.onvif.org/ver10/recording/wsdl/DeleteRecording", "http://www.onvif.org/ver10/recording/wsdl/DeleteRecordingJob", "http://www.onvif.org/ver10/recording/wsdl/DeleteTrack", "http://www.onvif.org/ver10/recording/wsdl/ExportRecordedData", "http://www.onvif.org/ver10/recording/wsdl/GetExportRecordedDataState", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingConfiguration", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobConfiguration", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobState", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobs", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingOptions", "http://www.onvif.org/ver10/recording/wsdl/GetRecordings", "http://www.onvif.org/ver10/recording/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver10/recording/wsdl/GetTrackConfiguration", "http://www.onvif.org/ver10/recording/wsdl/OverrideSegmentDuration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingConfiguration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingJobConfiguration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingJobMode", "http://www.onvif.org/ver10/recording/wsdl/SetTrackConfiguration", "http://www.onvif.org/ver10/recording/wsdl/StopExportRecordedData",  };
-		switch (soap_binary_search_string(soap_action, 22, soap->action))
+		const char *soap_action[] = { "http://www.onvif.org/ver10/recording/wsdl/CreateRecording", "http://www.onvif.org/ver10/recording/wsdl/CreateRecordingJob", "http://www.onvif.org/ver10/recording/wsdl/CreateTrack", "http://www.onvif.org/ver10/recording/wsdl/DeleteRecording", "http://www.onvif.org/ver10/recording/wsdl/DeleteRecordingJob", "http://www.onvif.org/ver10/recording/wsdl/DeleteTrack", "http://www.onvif.org/ver10/recording/wsdl/ExportRecordedData", "http://www.onvif.org/ver10/recording/wsdl/ExportRecordedSegments", "http://www.onvif.org/ver10/recording/wsdl/GetExportRecordedDataState", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingConfiguration", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobConfiguration", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobState", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingJobs", "http://www.onvif.org/ver10/recording/wsdl/GetRecordingOptions", "http://www.onvif.org/ver10/recording/wsdl/GetRecordings", "http://www.onvif.org/ver10/recording/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver10/recording/wsdl/GetTrackConfiguration", "http://www.onvif.org/ver10/recording/wsdl/ListRecordedSegments", "http://www.onvif.org/ver10/recording/wsdl/OverrideSegmentDuration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingConfiguration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingJobConfiguration", "http://www.onvif.org/ver10/recording/wsdl/SetRecordingJobMode", "http://www.onvif.org/ver10/recording/wsdl/SetTrackConfiguration", "http://www.onvif.org/ver10/recording/wsdl/StopExportRecordedData", "http://www.onvif.org/ver10/recording/wsdl/StopExportRecordedSegments",  };
+		switch (soap_binary_search_string(soap_action, 25, soap->action))
 		{
 			case 0:	
 				return serve___trc__CreateRecording(soap, this);
@@ -325,35 +326,41 @@ int RecordingBindingService::dispatch(struct soap* soap)
 			case 6:	
 				return serve___trc__ExportRecordedData(soap, this);
 			case 7:	
-				return serve___trc__GetExportRecordedDataState(soap, this);
+				return serve___trc__ExportRecordedSegments(soap, this);
 			case 8:	
-				return serve___trc__GetRecordingConfiguration(soap, this);
+				return serve___trc__GetExportRecordedDataState(soap, this);
 			case 9:	
-				return serve___trc__GetRecordingJobConfiguration(soap, this);
+				return serve___trc__GetRecordingConfiguration(soap, this);
 			case 10:	
-				return serve___trc__GetRecordingJobState(soap, this);
+				return serve___trc__GetRecordingJobConfiguration(soap, this);
 			case 11:	
-				return serve___trc__GetRecordingJobs(soap, this);
+				return serve___trc__GetRecordingJobState(soap, this);
 			case 12:	
-				return serve___trc__GetRecordingOptions(soap, this);
+				return serve___trc__GetRecordingJobs(soap, this);
 			case 13:	
-				return serve___trc__GetRecordings(soap, this);
+				return serve___trc__GetRecordingOptions(soap, this);
 			case 14:	
-				return serve___trc__GetServiceCapabilities(soap, this);
+				return serve___trc__GetRecordings(soap, this);
 			case 15:	
-				return serve___trc__GetTrackConfiguration(soap, this);
+				return serve___trc__GetServiceCapabilities(soap, this);
 			case 16:	
-				return serve___trc__OverrideSegmentDuration(soap, this);
+				return serve___trc__GetTrackConfiguration(soap, this);
 			case 17:	
-				return serve___trc__SetRecordingConfiguration(soap, this);
+				return serve___trc__ListRecordedSegments(soap, this);
 			case 18:	
-				return serve___trc__SetRecordingJobConfiguration(soap, this);
+				return serve___trc__OverrideSegmentDuration(soap, this);
 			case 19:	
-				return serve___trc__SetRecordingJobMode(soap, this);
+				return serve___trc__SetRecordingConfiguration(soap, this);
 			case 20:	
-				return serve___trc__SetTrackConfiguration(soap, this);
+				return serve___trc__SetRecordingJobConfiguration(soap, this);
 			case 21:	
+				return serve___trc__SetRecordingJobMode(soap, this);
+			case 22:	
+				return serve___trc__SetTrackConfiguration(soap, this);
+			case 23:	
 				return serve___trc__StopExportRecordedData(soap, this);
+			case 24:	
+				return serve___trc__StopExportRecordedSegments(soap, this);
 		}
 	}
 	(void)soap_peek_element(soap);
@@ -401,6 +408,12 @@ int RecordingBindingService::dispatch(struct soap* soap)
 		return serve___trc__GetExportRecordedDataState(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "trc:OverrideSegmentDuration"))
 		return serve___trc__OverrideSegmentDuration(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "trc:ListRecordedSegments"))
+		return serve___trc__ListRecordedSegments(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "trc:ExportRecordedSegments"))
+		return serve___trc__ExportRecordedSegments(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "trc:StopExportRecordedSegments"))
+		return serve___trc__StopExportRecordedSegments(soap, this);
 	return soap->error = SOAP_NO_METHOD;
 }
 
@@ -1299,6 +1312,129 @@ static int serve___trc__OverrideSegmentDuration(struct soap *soap, RecordingBind
 	 || soap_putheader(soap)
 	 || soap_body_begin_out(soap)
 	 || trc__OverrideSegmentDurationResponse.soap_put(soap, "trc:OverrideSegmentDurationResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___trc__ListRecordedSegments(struct soap *soap, RecordingBindingService *service)
+{	struct __trc__ListRecordedSegments soap_tmp___trc__ListRecordedSegments;
+	_trc__ListRecordedSegmentsResponse trc__ListRecordedSegmentsResponse;
+	trc__ListRecordedSegmentsResponse.soap_default(soap);
+	soap_default___trc__ListRecordedSegments(soap, &soap_tmp___trc__ListRecordedSegments);
+	if (!soap_get___trc__ListRecordedSegments(soap, &soap_tmp___trc__ListRecordedSegments, "-trc:ListRecordedSegments", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->ListRecordedSegments(soap_tmp___trc__ListRecordedSegments.trc__ListRecordedSegments, trc__ListRecordedSegmentsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	trc__ListRecordedSegmentsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || trc__ListRecordedSegmentsResponse.soap_put(soap, "trc:ListRecordedSegmentsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || trc__ListRecordedSegmentsResponse.soap_put(soap, "trc:ListRecordedSegmentsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___trc__ExportRecordedSegments(struct soap *soap, RecordingBindingService *service)
+{	struct __trc__ExportRecordedSegments soap_tmp___trc__ExportRecordedSegments;
+	_trc__ExportRecordedSegmentsResponse trc__ExportRecordedSegmentsResponse;
+	trc__ExportRecordedSegmentsResponse.soap_default(soap);
+	soap_default___trc__ExportRecordedSegments(soap, &soap_tmp___trc__ExportRecordedSegments);
+	if (!soap_get___trc__ExportRecordedSegments(soap, &soap_tmp___trc__ExportRecordedSegments, "-trc:ExportRecordedSegments", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->ExportRecordedSegments(soap_tmp___trc__ExportRecordedSegments.trc__ExportRecordedSegments, trc__ExportRecordedSegmentsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	trc__ExportRecordedSegmentsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || trc__ExportRecordedSegmentsResponse.soap_put(soap, "trc:ExportRecordedSegmentsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || trc__ExportRecordedSegmentsResponse.soap_put(soap, "trc:ExportRecordedSegmentsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___trc__StopExportRecordedSegments(struct soap *soap, RecordingBindingService *service)
+{	struct __trc__StopExportRecordedSegments soap_tmp___trc__StopExportRecordedSegments;
+	_trc__StopExportRecordedSegmentsResponse trc__StopExportRecordedSegmentsResponse;
+	trc__StopExportRecordedSegmentsResponse.soap_default(soap);
+	soap_default___trc__StopExportRecordedSegments(soap, &soap_tmp___trc__StopExportRecordedSegments);
+	if (!soap_get___trc__StopExportRecordedSegments(soap, &soap_tmp___trc__StopExportRecordedSegments, "-trc:StopExportRecordedSegments", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->StopExportRecordedSegments(soap_tmp___trc__StopExportRecordedSegments.trc__StopExportRecordedSegments, trc__StopExportRecordedSegmentsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	trc__StopExportRecordedSegmentsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || trc__StopExportRecordedSegmentsResponse.soap_put(soap, "trc:StopExportRecordedSegmentsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || trc__StopExportRecordedSegmentsResponse.soap_put(soap, "trc:StopExportRecordedSegmentsResponse", "")
 	 || soap_body_end_out(soap)
 	 || soap_envelope_end_out(soap)
 	 || soap_end_send(soap))

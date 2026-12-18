@@ -46,12 +46,14 @@ endif ()
 
 # -------------------------------GSOAP synthesis-------------------------------
 
-set(GSOAP_DIRS "${Gsoap_import_DIR}/../:${Gsoap_import_DIR}:${Gsoap_custom_DIR}:${CMAKE_CURRENT_SOURCE_DIR}/gsoap")
+# src/gsoap comes first so its wsse.h (without SAML, which would bind xsd__dateTime to struct timeval) shadows import/wsse.h
+set(GSOAP_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/gsoap:${Gsoap_import_DIR}/../:${Gsoap_import_DIR}:${Gsoap_custom_DIR}")
 if (ENABLE_CODESYNTHESIS)
     message(STATUS "Using gsoap dirs: ${GSOAP_DIRS}")
     add_custom_target(Synthesis
             COMMAND ${CMAKE_COMMAND} -E copy ${Gsoap_plugin_DIR}/wsseapi.h ${CMAKE_CURRENT_SOURCE_DIR}/gsoap
             COMMAND ${CMAKE_COMMAND} -E copy ${Gsoap_plugin_DIR}/wsseapi.c ${CMAKE_CURRENT_SOURCE_DIR}/gsoap
+            COMMAND ${CMAKE_COMMAND} -DWSSEAPI_FILE=${CMAKE_CURRENT_SOURCE_DIR}/gsoap/wsseapi.c -P ${PROJECT_SOURCE_DIR}/CMake/PatchWsseapi.cmake
             COMMAND ${CMAKE_COMMAND} -E copy ${Gsoap_plugin_DIR}/wsseapi-lite.h ${CMAKE_CURRENT_SOURCE_DIR}/gsoap
             COMMAND ${CMAKE_COMMAND} -E copy ${Gsoap_plugin_DIR}/wsseapi-lite.c ${CMAKE_CURRENT_SOURCE_DIR}/gsoap
             COMMAND ${CMAKE_COMMAND} -E copy ${Gsoap_plugin_DIR}/mecevp.h ${CMAKE_CURRENT_SOURCE_DIR}/gsoap

@@ -58,12 +58,10 @@ void DeviceBindingService::DeviceBindingService_init(soap_mode imode, soap_mode 
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -303,6 +301,9 @@ static int serve___tds__GetUsers(struct soap*, DeviceBindingService*);
 static int serve___tds__CreateUsers(struct soap*, DeviceBindingService*);
 static int serve___tds__DeleteUsers(struct soap*, DeviceBindingService*);
 static int serve___tds__SetUser(struct soap*, DeviceBindingService*);
+static int serve___tds__GetUserRoles(struct soap*, DeviceBindingService*);
+static int serve___tds__SetUserRole(struct soap*, DeviceBindingService*);
+static int serve___tds__DeleteUserRole(struct soap*, DeviceBindingService*);
 static int serve___tds__GetWsdlUrl(struct soap*, DeviceBindingService*);
 static int serve___tds__GetPasswordComplexityOptions(struct soap*, DeviceBindingService*);
 static int serve___tds__GetPasswordComplexityConfiguration(struct soap*, DeviceBindingService*);
@@ -364,6 +365,7 @@ static int serve___tds__GetDot11Status(struct soap*, DeviceBindingService*);
 static int serve___tds__ScanAvailableDot11Networks(struct soap*, DeviceBindingService*);
 static int serve___tds__GetSystemUris(struct soap*, DeviceBindingService*);
 static int serve___tds__StartFirmwareUpgrade(struct soap*, DeviceBindingService*);
+static int serve___tds__UpgradeFirmware(struct soap*, DeviceBindingService*);
 static int serve___tds__StartSystemRestore(struct soap*, DeviceBindingService*);
 static int serve___tds__GetStorageConfigurations(struct soap*, DeviceBindingService*);
 static int serve___tds__CreateStorageConfiguration(struct soap*, DeviceBindingService*);
@@ -384,8 +386,8 @@ int DeviceBindingService::dispatch(struct soap* soap)
 	DeviceBindingService_init(soap->imode, soap->omode);
 	if (soap->action)
 	{
-		const char *soap_action[] = { "http://www.onvif.org/ver10/device/wsdl/AddIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/AddScopes", "http://www.onvif.org/ver10/device/wsdl/CreateCertificate", "http://www.onvif.org/ver10/device/wsdl/CreateDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/CreateStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/CreateUsers", "http://www.onvif.org/ver10/device/wsdl/DeleteCertificates", "http://www.onvif.org/ver10/device/wsdl/DeleteDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/DeleteGeoLocation", "http://www.onvif.org/ver10/device/wsdl/DeleteStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/DeleteUsers", "http://www.onvif.org/ver10/device/wsdl/GetAccessPolicy", "http://www.onvif.org/ver10/device/wsdl/GetAuthFailureWarningConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetAuthFailureWarningOptions", "http://www.onvif.org/ver10/device/wsdl/GetCACertificates", "http://www.onvif.org/ver10/device/wsdl/GetCapabilities", "http://www.onvif.org/ver10/device/wsdl/GetCertificateInformation", "http://www.onvif.org/ver10/device/wsdl/GetCertificates", "http://www.onvif.org/ver10/device/wsdl/GetCertificatesStatus", "http://www.onvif.org/ver10/device/wsdl/GetClientCertificateMode", "http://www.onvif.org/ver10/device/wsdl/GetDNS", "http://www.onvif.org/ver10/device/wsdl/GetDPAddresses", "http://www.onvif.org/ver10/device/wsdl/GetDeviceInformation", "http://www.onvif.org/ver10/device/wsdl/GetDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/GetDot11Capabilities", "http://www.onvif.org/ver10/device/wsdl/GetDot11Status", "http://www.onvif.org/ver10/device/wsdl/GetDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetDot1XConfigurations", "http://www.onvif.org/ver10/device/wsdl/GetDynamicDNS", "http://www.onvif.org/ver10/device/wsdl/GetEndpointReference", "http://www.onvif.org/ver10/device/wsdl/GetGeoLocation", "http://www.onvif.org/ver10/device/wsdl/GetHostname", "http://www.onvif.org/ver10/device/wsdl/GetIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/GetNTP", "http://www.onvif.org/ver10/device/wsdl/GetNetworkDefaultGateway", "http://www.onvif.org/ver10/device/wsdl/GetNetworkInterfaces", "http://www.onvif.org/ver10/device/wsdl/GetNetworkProtocols", "http://www.onvif.org/ver10/device/wsdl/GetPasswordComplexityConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetPasswordComplexityOptions", "http://www.onvif.org/ver10/device/wsdl/GetPasswordHistoryConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetPkcs10Request", "http://www.onvif.org/ver10/device/wsdl/GetRelayOutputs", "http://www.onvif.org/ver10/device/wsdl/GetRemoteDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/GetRemoteUser", "http://www.onvif.org/ver10/device/wsdl/GetScopes", "http://www.onvif.org/ver10/device/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver10/device/wsdl/GetServices", "http://www.onvif.org/ver10/device/wsdl/GetStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetStorageConfigurations", "http://www.onvif.org/ver10/device/wsdl/GetSystemBackup", "http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime", "http://www.onvif.org/ver10/device/wsdl/GetSystemLog", "http://www.onvif.org/ver10/device/wsdl/GetSystemSupportInformation", "http://www.onvif.org/ver10/device/wsdl/GetSystemUris", "http://www.onvif.org/ver10/device/wsdl/GetUsers", "http://www.onvif.org/ver10/device/wsdl/GetWsdlUrl", "http://www.onvif.org/ver10/device/wsdl/GetZeroConfiguration", "http://www.onvif.org/ver10/device/wsdl/LoadCACertificates", "http://www.onvif.org/ver10/device/wsdl/LoadCertificateWithPrivateKey", "http://www.onvif.org/ver10/device/wsdl/LoadCertificates", "http://www.onvif.org/ver10/device/wsdl/RemoveIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/RemoveScopes", "http://www.onvif.org/ver10/device/wsdl/RestoreSystem", "http://www.onvif.org/ver10/device/wsdl/ScanAvailableDot11Networks", "http://www.onvif.org/ver10/device/wsdl/SendAuxiliaryCommand", "http://www.onvif.org/ver10/device/wsdl/SetAccessPolicy", "http://www.onvif.org/ver10/device/wsdl/SetAuthFailureWarningConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetCertificatesStatus", "http://www.onvif.org/ver10/device/wsdl/SetClientCertificateMode", "http://www.onvif.org/ver10/device/wsdl/SetDNS", "http://www.onvif.org/ver10/device/wsdl/SetDPAddresses", "http://www.onvif.org/ver10/device/wsdl/SetDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/SetDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetDynamicDNS", "http://www.onvif.org/ver10/device/wsdl/SetGeoLocation", "http://www.onvif.org/ver10/device/wsdl/SetHashingAlgorithm", "http://www.onvif.org/ver10/device/wsdl/SetHostname", "http://www.onvif.org/ver10/device/wsdl/SetHostnameFromDHCP", "http://www.onvif.org/ver10/device/wsdl/SetIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/SetNTP", "http://www.onvif.org/ver10/device/wsdl/SetNetworkDefaultGateway", "http://www.onvif.org/ver10/device/wsdl/SetNetworkInterfaces", "http://www.onvif.org/ver10/device/wsdl/SetNetworkProtocols", "http://www.onvif.org/ver10/device/wsdl/SetPasswordComplexityConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetPasswordHistoryConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetRelayOutputSettings", "http://www.onvif.org/ver10/device/wsdl/SetRelayOutputState", "http://www.onvif.org/ver10/device/wsdl/SetRemoteDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/SetRemoteUser", "http://www.onvif.org/ver10/device/wsdl/SetScopes", "http://www.onvif.org/ver10/device/wsdl/SetStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetSystemDateAndTime", "http://www.onvif.org/ver10/device/wsdl/SetSystemFactoryDefault", "http://www.onvif.org/ver10/device/wsdl/SetUser", "http://www.onvif.org/ver10/device/wsdl/SetZeroConfiguration", "http://www.onvif.org/ver10/device/wsdl/StartFirmwareUpgrade", "http://www.onvif.org/ver10/device/wsdl/StartSystemRestore", "http://www.onvif.org/ver10/device/wsdl/SystemReboot", "http://www.onvif.org/ver10/device/wsdl/UpgradeSystemFirmware",  };
-		switch (soap_binary_search_string(soap_action, 99, soap->action))
+		const char *soap_action[] = { "http://www.onvif.org/ver10/device/wsdl/AddIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/AddScopes", "http://www.onvif.org/ver10/device/wsdl/CreateCertificate", "http://www.onvif.org/ver10/device/wsdl/CreateDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/CreateStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/CreateUsers", "http://www.onvif.org/ver10/device/wsdl/DeleteCertificates", "http://www.onvif.org/ver10/device/wsdl/DeleteDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/DeleteGeoLocation", "http://www.onvif.org/ver10/device/wsdl/DeleteStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/DeleteUserRole", "http://www.onvif.org/ver10/device/wsdl/DeleteUsers", "http://www.onvif.org/ver10/device/wsdl/GetAccessPolicy", "http://www.onvif.org/ver10/device/wsdl/GetAuthFailureWarningConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetAuthFailureWarningOptions", "http://www.onvif.org/ver10/device/wsdl/GetCACertificates", "http://www.onvif.org/ver10/device/wsdl/GetCapabilities", "http://www.onvif.org/ver10/device/wsdl/GetCertificateInformation", "http://www.onvif.org/ver10/device/wsdl/GetCertificates", "http://www.onvif.org/ver10/device/wsdl/GetCertificatesStatus", "http://www.onvif.org/ver10/device/wsdl/GetClientCertificateMode", "http://www.onvif.org/ver10/device/wsdl/GetDNS", "http://www.onvif.org/ver10/device/wsdl/GetDPAddresses", "http://www.onvif.org/ver10/device/wsdl/GetDeviceInformation", "http://www.onvif.org/ver10/device/wsdl/GetDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/GetDot11Capabilities", "http://www.onvif.org/ver10/device/wsdl/GetDot11Status", "http://www.onvif.org/ver10/device/wsdl/GetDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetDot1XConfigurations", "http://www.onvif.org/ver10/device/wsdl/GetDynamicDNS", "http://www.onvif.org/ver10/device/wsdl/GetEndpointReference", "http://www.onvif.org/ver10/device/wsdl/GetGeoLocation", "http://www.onvif.org/ver10/device/wsdl/GetHostname", "http://www.onvif.org/ver10/device/wsdl/GetIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/GetNTP", "http://www.onvif.org/ver10/device/wsdl/GetNetworkDefaultGateway", "http://www.onvif.org/ver10/device/wsdl/GetNetworkInterfaces", "http://www.onvif.org/ver10/device/wsdl/GetNetworkProtocols", "http://www.onvif.org/ver10/device/wsdl/GetPasswordComplexityConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetPasswordComplexityOptions", "http://www.onvif.org/ver10/device/wsdl/GetPasswordHistoryConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetPkcs10Request", "http://www.onvif.org/ver10/device/wsdl/GetRelayOutputs", "http://www.onvif.org/ver10/device/wsdl/GetRemoteDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/GetRemoteUser", "http://www.onvif.org/ver10/device/wsdl/GetScopes", "http://www.onvif.org/ver10/device/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver10/device/wsdl/GetServices", "http://www.onvif.org/ver10/device/wsdl/GetStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/GetStorageConfigurations", "http://www.onvif.org/ver10/device/wsdl/GetSystemBackup", "http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime", "http://www.onvif.org/ver10/device/wsdl/GetSystemLog", "http://www.onvif.org/ver10/device/wsdl/GetSystemSupportInformation", "http://www.onvif.org/ver10/device/wsdl/GetSystemUris", "http://www.onvif.org/ver10/device/wsdl/GetUserRoles", "http://www.onvif.org/ver10/device/wsdl/GetUsers", "http://www.onvif.org/ver10/device/wsdl/GetWsdlUrl", "http://www.onvif.org/ver10/device/wsdl/GetZeroConfiguration", "http://www.onvif.org/ver10/device/wsdl/LoadCACertificates", "http://www.onvif.org/ver10/device/wsdl/LoadCertificateWithPrivateKey", "http://www.onvif.org/ver10/device/wsdl/LoadCertificates", "http://www.onvif.org/ver10/device/wsdl/RemoveIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/RemoveScopes", "http://www.onvif.org/ver10/device/wsdl/RestoreSystem", "http://www.onvif.org/ver10/device/wsdl/ScanAvailableDot11Networks", "http://www.onvif.org/ver10/device/wsdl/SendAuxiliaryCommand", "http://www.onvif.org/ver10/device/wsdl/SetAccessPolicy", "http://www.onvif.org/ver10/device/wsdl/SetAuthFailureWarningConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetCertificatesStatus", "http://www.onvif.org/ver10/device/wsdl/SetClientCertificateMode", "http://www.onvif.org/ver10/device/wsdl/SetDNS", "http://www.onvif.org/ver10/device/wsdl/SetDPAddresses", "http://www.onvif.org/ver10/device/wsdl/SetDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/SetDot1XConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetDynamicDNS", "http://www.onvif.org/ver10/device/wsdl/SetGeoLocation", "http://www.onvif.org/ver10/device/wsdl/SetHashingAlgorithm", "http://www.onvif.org/ver10/device/wsdl/SetHostname", "http://www.onvif.org/ver10/device/wsdl/SetHostnameFromDHCP", "http://www.onvif.org/ver10/device/wsdl/SetIPAddressFilter", "http://www.onvif.org/ver10/device/wsdl/SetNTP", "http://www.onvif.org/ver10/device/wsdl/SetNetworkDefaultGateway", "http://www.onvif.org/ver10/device/wsdl/SetNetworkInterfaces", "http://www.onvif.org/ver10/device/wsdl/SetNetworkProtocols", "http://www.onvif.org/ver10/device/wsdl/SetPasswordComplexityConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetPasswordHistoryConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetRelayOutputSettings", "http://www.onvif.org/ver10/device/wsdl/SetRelayOutputState", "http://www.onvif.org/ver10/device/wsdl/SetRemoteDiscoveryMode", "http://www.onvif.org/ver10/device/wsdl/SetRemoteUser", "http://www.onvif.org/ver10/device/wsdl/SetScopes", "http://www.onvif.org/ver10/device/wsdl/SetStorageConfiguration", "http://www.onvif.org/ver10/device/wsdl/SetSystemDateAndTime", "http://www.onvif.org/ver10/device/wsdl/SetSystemFactoryDefault", "http://www.onvif.org/ver10/device/wsdl/SetUser", "http://www.onvif.org/ver10/device/wsdl/SetUserRole", "http://www.onvif.org/ver10/device/wsdl/SetZeroConfiguration", "http://www.onvif.org/ver10/device/wsdl/StartFirmwareUpgrade", "http://www.onvif.org/ver10/device/wsdl/StartSystemRestore", "http://www.onvif.org/ver10/device/wsdl/SystemReboot", "http://www.onvif.org/ver10/device/wsdl/UpgradeFirmware", "http://www.onvif.org/ver10/device/wsdl/UpgradeSystemFirmware",  };
+		switch (soap_binary_search_string(soap_action, 103, soap->action))
 		{
 			case 0:	
 				return serve___tds__AddIPAddressFilter(soap, this);
@@ -408,182 +410,190 @@ int DeviceBindingService::dispatch(struct soap* soap)
 			case 9:	
 				return serve___tds__DeleteStorageConfiguration(soap, this);
 			case 10:	
-				return serve___tds__DeleteUsers(soap, this);
+				return serve___tds__DeleteUserRole(soap, this);
 			case 11:	
-				return serve___tds__GetAccessPolicy(soap, this);
+				return serve___tds__DeleteUsers(soap, this);
 			case 12:	
-				return serve___tds__GetAuthFailureWarningConfiguration(soap, this);
+				return serve___tds__GetAccessPolicy(soap, this);
 			case 13:	
-				return serve___tds__GetAuthFailureWarningOptions(soap, this);
+				return serve___tds__GetAuthFailureWarningConfiguration(soap, this);
 			case 14:	
-				return serve___tds__GetCACertificates(soap, this);
+				return serve___tds__GetAuthFailureWarningOptions(soap, this);
 			case 15:	
-				return serve___tds__GetCapabilities(soap, this);
+				return serve___tds__GetCACertificates(soap, this);
 			case 16:	
-				return serve___tds__GetCertificateInformation(soap, this);
+				return serve___tds__GetCapabilities(soap, this);
 			case 17:	
-				return serve___tds__GetCertificates(soap, this);
+				return serve___tds__GetCertificateInformation(soap, this);
 			case 18:	
-				return serve___tds__GetCertificatesStatus(soap, this);
+				return serve___tds__GetCertificates(soap, this);
 			case 19:	
-				return serve___tds__GetClientCertificateMode(soap, this);
+				return serve___tds__GetCertificatesStatus(soap, this);
 			case 20:	
-				return serve___tds__GetDNS(soap, this);
+				return serve___tds__GetClientCertificateMode(soap, this);
 			case 21:	
-				return serve___tds__GetDPAddresses(soap, this);
+				return serve___tds__GetDNS(soap, this);
 			case 22:	
-				return serve___tds__GetDeviceInformation(soap, this);
+				return serve___tds__GetDPAddresses(soap, this);
 			case 23:	
-				return serve___tds__GetDiscoveryMode(soap, this);
+				return serve___tds__GetDeviceInformation(soap, this);
 			case 24:	
-				return serve___tds__GetDot11Capabilities(soap, this);
+				return serve___tds__GetDiscoveryMode(soap, this);
 			case 25:	
-				return serve___tds__GetDot11Status(soap, this);
+				return serve___tds__GetDot11Capabilities(soap, this);
 			case 26:	
-				return serve___tds__GetDot1XConfiguration(soap, this);
+				return serve___tds__GetDot11Status(soap, this);
 			case 27:	
-				return serve___tds__GetDot1XConfigurations(soap, this);
+				return serve___tds__GetDot1XConfiguration(soap, this);
 			case 28:	
-				return serve___tds__GetDynamicDNS(soap, this);
+				return serve___tds__GetDot1XConfigurations(soap, this);
 			case 29:	
-				return serve___tds__GetEndpointReference(soap, this);
+				return serve___tds__GetDynamicDNS(soap, this);
 			case 30:	
-				return serve___tds__GetGeoLocation(soap, this);
+				return serve___tds__GetEndpointReference(soap, this);
 			case 31:	
-				return serve___tds__GetHostname(soap, this);
+				return serve___tds__GetGeoLocation(soap, this);
 			case 32:	
-				return serve___tds__GetIPAddressFilter(soap, this);
+				return serve___tds__GetHostname(soap, this);
 			case 33:	
-				return serve___tds__GetNTP(soap, this);
+				return serve___tds__GetIPAddressFilter(soap, this);
 			case 34:	
-				return serve___tds__GetNetworkDefaultGateway(soap, this);
+				return serve___tds__GetNTP(soap, this);
 			case 35:	
-				return serve___tds__GetNetworkInterfaces(soap, this);
+				return serve___tds__GetNetworkDefaultGateway(soap, this);
 			case 36:	
-				return serve___tds__GetNetworkProtocols(soap, this);
+				return serve___tds__GetNetworkInterfaces(soap, this);
 			case 37:	
-				return serve___tds__GetPasswordComplexityConfiguration(soap, this);
+				return serve___tds__GetNetworkProtocols(soap, this);
 			case 38:	
-				return serve___tds__GetPasswordComplexityOptions(soap, this);
+				return serve___tds__GetPasswordComplexityConfiguration(soap, this);
 			case 39:	
-				return serve___tds__GetPasswordHistoryConfiguration(soap, this);
+				return serve___tds__GetPasswordComplexityOptions(soap, this);
 			case 40:	
-				return serve___tds__GetPkcs10Request(soap, this);
+				return serve___tds__GetPasswordHistoryConfiguration(soap, this);
 			case 41:	
-				return serve___tds__GetRelayOutputs(soap, this);
+				return serve___tds__GetPkcs10Request(soap, this);
 			case 42:	
-				return serve___tds__GetRemoteDiscoveryMode(soap, this);
+				return serve___tds__GetRelayOutputs(soap, this);
 			case 43:	
-				return serve___tds__GetRemoteUser(soap, this);
+				return serve___tds__GetRemoteDiscoveryMode(soap, this);
 			case 44:	
-				return serve___tds__GetScopes(soap, this);
+				return serve___tds__GetRemoteUser(soap, this);
 			case 45:	
-				return serve___tds__GetServiceCapabilities(soap, this);
+				return serve___tds__GetScopes(soap, this);
 			case 46:	
-				return serve___tds__GetServices(soap, this);
+				return serve___tds__GetServiceCapabilities(soap, this);
 			case 47:	
-				return serve___tds__GetStorageConfiguration(soap, this);
+				return serve___tds__GetServices(soap, this);
 			case 48:	
-				return serve___tds__GetStorageConfigurations(soap, this);
+				return serve___tds__GetStorageConfiguration(soap, this);
 			case 49:	
-				return serve___tds__GetSystemBackup(soap, this);
+				return serve___tds__GetStorageConfigurations(soap, this);
 			case 50:	
-				return serve___tds__GetSystemDateAndTime(soap, this);
+				return serve___tds__GetSystemBackup(soap, this);
 			case 51:	
-				return serve___tds__GetSystemLog(soap, this);
+				return serve___tds__GetSystemDateAndTime(soap, this);
 			case 52:	
-				return serve___tds__GetSystemSupportInformation(soap, this);
+				return serve___tds__GetSystemLog(soap, this);
 			case 53:	
-				return serve___tds__GetSystemUris(soap, this);
+				return serve___tds__GetSystemSupportInformation(soap, this);
 			case 54:	
-				return serve___tds__GetUsers(soap, this);
+				return serve___tds__GetSystemUris(soap, this);
 			case 55:	
-				return serve___tds__GetWsdlUrl(soap, this);
+				return serve___tds__GetUserRoles(soap, this);
 			case 56:	
-				return serve___tds__GetZeroConfiguration(soap, this);
+				return serve___tds__GetUsers(soap, this);
 			case 57:	
-				return serve___tds__LoadCACertificates(soap, this);
+				return serve___tds__GetWsdlUrl(soap, this);
 			case 58:	
-				return serve___tds__LoadCertificateWithPrivateKey(soap, this);
+				return serve___tds__GetZeroConfiguration(soap, this);
 			case 59:	
-				return serve___tds__LoadCertificates(soap, this);
+				return serve___tds__LoadCACertificates(soap, this);
 			case 60:	
-				return serve___tds__RemoveIPAddressFilter(soap, this);
+				return serve___tds__LoadCertificateWithPrivateKey(soap, this);
 			case 61:	
-				return serve___tds__RemoveScopes(soap, this);
+				return serve___tds__LoadCertificates(soap, this);
 			case 62:	
-				return serve___tds__RestoreSystem(soap, this);
+				return serve___tds__RemoveIPAddressFilter(soap, this);
 			case 63:	
-				return serve___tds__ScanAvailableDot11Networks(soap, this);
+				return serve___tds__RemoveScopes(soap, this);
 			case 64:	
-				return serve___tds__SendAuxiliaryCommand(soap, this);
+				return serve___tds__RestoreSystem(soap, this);
 			case 65:	
-				return serve___tds__SetAccessPolicy(soap, this);
+				return serve___tds__ScanAvailableDot11Networks(soap, this);
 			case 66:	
-				return serve___tds__SetAuthFailureWarningConfiguration(soap, this);
+				return serve___tds__SendAuxiliaryCommand(soap, this);
 			case 67:	
-				return serve___tds__SetCertificatesStatus(soap, this);
+				return serve___tds__SetAccessPolicy(soap, this);
 			case 68:	
-				return serve___tds__SetClientCertificateMode(soap, this);
+				return serve___tds__SetAuthFailureWarningConfiguration(soap, this);
 			case 69:	
-				return serve___tds__SetDNS(soap, this);
+				return serve___tds__SetCertificatesStatus(soap, this);
 			case 70:	
-				return serve___tds__SetDPAddresses(soap, this);
+				return serve___tds__SetClientCertificateMode(soap, this);
 			case 71:	
-				return serve___tds__SetDiscoveryMode(soap, this);
+				return serve___tds__SetDNS(soap, this);
 			case 72:	
-				return serve___tds__SetDot1XConfiguration(soap, this);
+				return serve___tds__SetDPAddresses(soap, this);
 			case 73:	
-				return serve___tds__SetDynamicDNS(soap, this);
+				return serve___tds__SetDiscoveryMode(soap, this);
 			case 74:	
-				return serve___tds__SetGeoLocation(soap, this);
+				return serve___tds__SetDot1XConfiguration(soap, this);
 			case 75:	
-				return serve___tds__SetHashingAlgorithm(soap, this);
+				return serve___tds__SetDynamicDNS(soap, this);
 			case 76:	
-				return serve___tds__SetHostname(soap, this);
+				return serve___tds__SetGeoLocation(soap, this);
 			case 77:	
-				return serve___tds__SetHostnameFromDHCP(soap, this);
+				return serve___tds__SetHashingAlgorithm(soap, this);
 			case 78:	
-				return serve___tds__SetIPAddressFilter(soap, this);
+				return serve___tds__SetHostname(soap, this);
 			case 79:	
-				return serve___tds__SetNTP(soap, this);
+				return serve___tds__SetHostnameFromDHCP(soap, this);
 			case 80:	
-				return serve___tds__SetNetworkDefaultGateway(soap, this);
+				return serve___tds__SetIPAddressFilter(soap, this);
 			case 81:	
-				return serve___tds__SetNetworkInterfaces(soap, this);
+				return serve___tds__SetNTP(soap, this);
 			case 82:	
-				return serve___tds__SetNetworkProtocols(soap, this);
+				return serve___tds__SetNetworkDefaultGateway(soap, this);
 			case 83:	
-				return serve___tds__SetPasswordComplexityConfiguration(soap, this);
+				return serve___tds__SetNetworkInterfaces(soap, this);
 			case 84:	
-				return serve___tds__SetPasswordHistoryConfiguration(soap, this);
+				return serve___tds__SetNetworkProtocols(soap, this);
 			case 85:	
-				return serve___tds__SetRelayOutputSettings(soap, this);
+				return serve___tds__SetPasswordComplexityConfiguration(soap, this);
 			case 86:	
-				return serve___tds__SetRelayOutputState(soap, this);
+				return serve___tds__SetPasswordHistoryConfiguration(soap, this);
 			case 87:	
-				return serve___tds__SetRemoteDiscoveryMode(soap, this);
+				return serve___tds__SetRelayOutputSettings(soap, this);
 			case 88:	
-				return serve___tds__SetRemoteUser(soap, this);
+				return serve___tds__SetRelayOutputState(soap, this);
 			case 89:	
-				return serve___tds__SetScopes(soap, this);
+				return serve___tds__SetRemoteDiscoveryMode(soap, this);
 			case 90:	
-				return serve___tds__SetStorageConfiguration(soap, this);
+				return serve___tds__SetRemoteUser(soap, this);
 			case 91:	
-				return serve___tds__SetSystemDateAndTime(soap, this);
+				return serve___tds__SetScopes(soap, this);
 			case 92:	
-				return serve___tds__SetSystemFactoryDefault(soap, this);
+				return serve___tds__SetStorageConfiguration(soap, this);
 			case 93:	
-				return serve___tds__SetUser(soap, this);
+				return serve___tds__SetSystemDateAndTime(soap, this);
 			case 94:	
-				return serve___tds__SetZeroConfiguration(soap, this);
+				return serve___tds__SetSystemFactoryDefault(soap, this);
 			case 95:	
-				return serve___tds__StartFirmwareUpgrade(soap, this);
+				return serve___tds__SetUser(soap, this);
 			case 96:	
-				return serve___tds__StartSystemRestore(soap, this);
+				return serve___tds__SetUserRole(soap, this);
 			case 97:	
-				return serve___tds__SystemReboot(soap, this);
+				return serve___tds__SetZeroConfiguration(soap, this);
 			case 98:	
+				return serve___tds__StartFirmwareUpgrade(soap, this);
+			case 99:	
+				return serve___tds__StartSystemRestore(soap, this);
+			case 100:	
+				return serve___tds__SystemReboot(soap, this);
+			case 101:	
+				return serve___tds__UpgradeFirmware(soap, this);
+			case 102:	
 				return serve___tds__UpgradeSystemFirmware(soap, this);
 		}
 	}
@@ -644,6 +654,12 @@ int DeviceBindingService::dispatch(struct soap* soap)
 		return serve___tds__DeleteUsers(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:SetUser"))
 		return serve___tds__SetUser(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tds:GetUserRoles"))
+		return serve___tds__GetUserRoles(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tds:SetUserRole"))
+		return serve___tds__SetUserRole(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tds:DeleteUserRole"))
+		return serve___tds__DeleteUserRole(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:GetWsdlUrl"))
 		return serve___tds__GetWsdlUrl(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:GetPasswordComplexityOptions"))
@@ -766,6 +782,8 @@ int DeviceBindingService::dispatch(struct soap* soap)
 		return serve___tds__GetSystemUris(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:StartFirmwareUpgrade"))
 		return serve___tds__StartFirmwareUpgrade(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tds:UpgradeFirmware"))
+		return serve___tds__UpgradeFirmware(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:StartSystemRestore"))
 		return serve___tds__StartSystemRestore(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tds:GetStorageConfigurations"))
@@ -1930,6 +1948,129 @@ static int serve___tds__SetUser(struct soap *soap, DeviceBindingService *service
 	 || soap_putheader(soap)
 	 || soap_body_begin_out(soap)
 	 || tds__SetUserResponse.soap_put(soap, "tds:SetUserResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tds__GetUserRoles(struct soap *soap, DeviceBindingService *service)
+{	struct __tds__GetUserRoles soap_tmp___tds__GetUserRoles;
+	_tds__GetUserRolesResponse tds__GetUserRolesResponse;
+	tds__GetUserRolesResponse.soap_default(soap);
+	soap_default___tds__GetUserRoles(soap, &soap_tmp___tds__GetUserRoles);
+	if (!soap_get___tds__GetUserRoles(soap, &soap_tmp___tds__GetUserRoles, "-tds:GetUserRoles", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->GetUserRoles(soap_tmp___tds__GetUserRoles.tds__GetUserRoles, tds__GetUserRolesResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tds__GetUserRolesResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tds__GetUserRolesResponse.soap_put(soap, "tds:GetUserRolesResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tds__GetUserRolesResponse.soap_put(soap, "tds:GetUserRolesResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tds__SetUserRole(struct soap *soap, DeviceBindingService *service)
+{	struct __tds__SetUserRole soap_tmp___tds__SetUserRole;
+	_tds__SetUserRoleResponse tds__SetUserRoleResponse;
+	tds__SetUserRoleResponse.soap_default(soap);
+	soap_default___tds__SetUserRole(soap, &soap_tmp___tds__SetUserRole);
+	if (!soap_get___tds__SetUserRole(soap, &soap_tmp___tds__SetUserRole, "-tds:SetUserRole", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->SetUserRole(soap_tmp___tds__SetUserRole.tds__SetUserRole, tds__SetUserRoleResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tds__SetUserRoleResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tds__SetUserRoleResponse.soap_put(soap, "tds:SetUserRoleResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tds__SetUserRoleResponse.soap_put(soap, "tds:SetUserRoleResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tds__DeleteUserRole(struct soap *soap, DeviceBindingService *service)
+{	struct __tds__DeleteUserRole soap_tmp___tds__DeleteUserRole;
+	_tds__DeleteUserRoleResponse tds__DeleteUserRoleResponse;
+	tds__DeleteUserRoleResponse.soap_default(soap);
+	soap_default___tds__DeleteUserRole(soap, &soap_tmp___tds__DeleteUserRole);
+	if (!soap_get___tds__DeleteUserRole(soap, &soap_tmp___tds__DeleteUserRole, "-tds:DeleteUserRole", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->DeleteUserRole(soap_tmp___tds__DeleteUserRole.tds__DeleteUserRole, tds__DeleteUserRoleResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tds__DeleteUserRoleResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tds__DeleteUserRoleResponse.soap_put(soap, "tds:DeleteUserRoleResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tds__DeleteUserRoleResponse.soap_put(soap, "tds:DeleteUserRoleResponse", "")
 	 || soap_body_end_out(soap)
 	 || soap_envelope_end_out(soap)
 	 || soap_end_send(soap))
@@ -4431,6 +4572,47 @@ static int serve___tds__StartFirmwareUpgrade(struct soap *soap, DeviceBindingSer
 	 || soap_putheader(soap)
 	 || soap_body_begin_out(soap)
 	 || tds__StartFirmwareUpgradeResponse.soap_put(soap, "tds:StartFirmwareUpgradeResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tds__UpgradeFirmware(struct soap *soap, DeviceBindingService *service)
+{	struct __tds__UpgradeFirmware soap_tmp___tds__UpgradeFirmware;
+	_tds__UpgradeFirmwareResponse tds__UpgradeFirmwareResponse;
+	tds__UpgradeFirmwareResponse.soap_default(soap);
+	soap_default___tds__UpgradeFirmware(soap, &soap_tmp___tds__UpgradeFirmware);
+	if (!soap_get___tds__UpgradeFirmware(soap, &soap_tmp___tds__UpgradeFirmware, "-tds:UpgradeFirmware", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->UpgradeFirmware(soap_tmp___tds__UpgradeFirmware.tds__UpgradeFirmware, tds__UpgradeFirmwareResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tds__UpgradeFirmwareResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tds__UpgradeFirmwareResponse.soap_put(soap, "tds:UpgradeFirmwareResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tds__UpgradeFirmwareResponse.soap_put(soap, "tds:UpgradeFirmwareResponse", "")
 	 || soap_body_end_out(soap)
 	 || soap_envelope_end_out(soap)
 	 || soap_end_send(soap))

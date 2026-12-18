@@ -162,5 +162,14 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         //
         /// Web service operation 'OverrideSegmentDuration' implementation, should return SOAP_OK or error code
         virtual int OverrideSegmentDuration(_trc__OverrideSegmentDuration *trc__OverrideSegmentDuration, _trc__OverrideSegmentDurationResponse &trc__OverrideSegmentDurationResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'ListRecordedSegments' implementation, should return SOAP_OK or error code
+        virtual int ListRecordedSegments(_trc__ListRecordedSegments *trc__ListRecordedSegments, _trc__ListRecordedSegmentsResponse &trc__ListRecordedSegmentsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'ExportRecordedSegments' implementation, should return SOAP_OK or error code
+        virtual int ExportRecordedSegments(_trc__ExportRecordedSegments *trc__ExportRecordedSegments, _trc__ExportRecordedSegmentsResponse &trc__ExportRecordedSegmentsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'StopExportRecordedSegments' implementation, should return SOAP_OK or error code
+        virtual int StopExportRecordedSegments(_trc__StopExportRecordedSegments *trc__StopExportRecordedSegments, _trc__StopExportRecordedSegmentsResponse &trc__StopExportRecordedSegmentsResponse) SOAP_PURE_VIRTUAL;
     };
 #endif

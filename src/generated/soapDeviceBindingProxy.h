@@ -333,6 +333,33 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         /// Web service asynchronous operation 'recv_SetUser' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_SetUser(_tds__SetUserResponse &tds__SetUserResponse);
         //
+        /// Web service synchronous operation 'GetUserRoles' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int GetUserRoles(_tds__GetUserRoles *tds__GetUserRoles, _tds__GetUserRolesResponse &tds__GetUserRolesResponse) { return this->GetUserRoles(NULL, NULL, tds__GetUserRoles, tds__GetUserRolesResponse); }
+        /// Web service synchronous operation 'GetUserRoles' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int GetUserRoles(const char *soap_endpoint_url, const char *soap_action, _tds__GetUserRoles *tds__GetUserRoles, _tds__GetUserRolesResponse &tds__GetUserRolesResponse) { return this->send_GetUserRoles(soap_endpoint_url, soap_action, tds__GetUserRoles) || this->recv_GetUserRoles(tds__GetUserRolesResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_GetUserRoles' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_GetUserRoles(const char *soap_endpoint_url, const char *soap_action, _tds__GetUserRoles *tds__GetUserRoles);
+        /// Web service asynchronous operation 'recv_GetUserRoles' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_GetUserRoles(_tds__GetUserRolesResponse &tds__GetUserRolesResponse);
+        //
+        /// Web service synchronous operation 'SetUserRole' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int SetUserRole(_tds__SetUserRole *tds__SetUserRole, _tds__SetUserRoleResponse &tds__SetUserRoleResponse) { return this->SetUserRole(NULL, NULL, tds__SetUserRole, tds__SetUserRoleResponse); }
+        /// Web service synchronous operation 'SetUserRole' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int SetUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__SetUserRole *tds__SetUserRole, _tds__SetUserRoleResponse &tds__SetUserRoleResponse) { return this->send_SetUserRole(soap_endpoint_url, soap_action, tds__SetUserRole) || this->recv_SetUserRole(tds__SetUserRoleResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_SetUserRole' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_SetUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__SetUserRole *tds__SetUserRole);
+        /// Web service asynchronous operation 'recv_SetUserRole' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_SetUserRole(_tds__SetUserRoleResponse &tds__SetUserRoleResponse);
+        //
+        /// Web service synchronous operation 'DeleteUserRole' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int DeleteUserRole(_tds__DeleteUserRole *tds__DeleteUserRole, _tds__DeleteUserRoleResponse &tds__DeleteUserRoleResponse) { return this->DeleteUserRole(NULL, NULL, tds__DeleteUserRole, tds__DeleteUserRoleResponse); }
+        /// Web service synchronous operation 'DeleteUserRole' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int DeleteUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__DeleteUserRole *tds__DeleteUserRole, _tds__DeleteUserRoleResponse &tds__DeleteUserRoleResponse) { return this->send_DeleteUserRole(soap_endpoint_url, soap_action, tds__DeleteUserRole) || this->recv_DeleteUserRole(tds__DeleteUserRoleResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_DeleteUserRole' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_DeleteUserRole(const char *soap_endpoint_url, const char *soap_action, _tds__DeleteUserRole *tds__DeleteUserRole);
+        /// Web service asynchronous operation 'recv_DeleteUserRole' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_DeleteUserRole(_tds__DeleteUserRoleResponse &tds__DeleteUserRoleResponse);
+        //
         /// Web service synchronous operation 'GetWsdlUrl' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
         virtual int GetWsdlUrl(_tds__GetWsdlUrl *tds__GetWsdlUrl, _tds__GetWsdlUrlResponse &tds__GetWsdlUrlResponse) { return this->GetWsdlUrl(NULL, NULL, tds__GetWsdlUrl, tds__GetWsdlUrlResponse); }
         /// Web service synchronous operation 'GetWsdlUrl' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
@@ -881,6 +908,15 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         virtual int send_StartFirmwareUpgrade(const char *soap_endpoint_url, const char *soap_action, _tds__StartFirmwareUpgrade *tds__StartFirmwareUpgrade);
         /// Web service asynchronous operation 'recv_StartFirmwareUpgrade' to receive a response message from the connected endpoint, returns SOAP_OK or error code
         virtual int recv_StartFirmwareUpgrade(_tds__StartFirmwareUpgradeResponse &tds__StartFirmwareUpgradeResponse);
+        //
+        /// Web service synchronous operation 'UpgradeFirmware' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
+        virtual int UpgradeFirmware(_tds__UpgradeFirmware *tds__UpgradeFirmware, _tds__UpgradeFirmwareResponse &tds__UpgradeFirmwareResponse) { return this->UpgradeFirmware(NULL, NULL, tds__UpgradeFirmware, tds__UpgradeFirmwareResponse); }
+        /// Web service synchronous operation 'UpgradeFirmware' to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int UpgradeFirmware(const char *soap_endpoint_url, const char *soap_action, _tds__UpgradeFirmware *tds__UpgradeFirmware, _tds__UpgradeFirmwareResponse &tds__UpgradeFirmwareResponse) { return this->send_UpgradeFirmware(soap_endpoint_url, soap_action, tds__UpgradeFirmware) || this->recv_UpgradeFirmware(tds__UpgradeFirmwareResponse) ? this->soap->error : SOAP_OK; }
+        /// Web service asynchronous operation 'send_UpgradeFirmware' to send a request message to the specified endpoint and SOAP Action header, returns SOAP_OK or error code
+        virtual int send_UpgradeFirmware(const char *soap_endpoint_url, const char *soap_action, _tds__UpgradeFirmware *tds__UpgradeFirmware);
+        /// Web service asynchronous operation 'recv_UpgradeFirmware' to receive a response message from the connected endpoint, returns SOAP_OK or error code
+        virtual int recv_UpgradeFirmware(_tds__UpgradeFirmwareResponse &tds__UpgradeFirmwareResponse);
         //
         /// Web service synchronous operation 'StartSystemRestore' with default endpoint and default SOAP Action header, returns SOAP_OK or error code
         virtual int StartSystemRestore(_tds__StartSystemRestore *tds__StartSystemRestore, _tds__StartSystemRestoreResponse &tds__StartSystemRestoreResponse) { return this->StartSystemRestore(NULL, NULL, tds__StartSystemRestore, tds__StartSystemRestoreResponse); }

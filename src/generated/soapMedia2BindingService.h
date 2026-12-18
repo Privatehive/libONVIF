@@ -250,6 +250,9 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         /// Web service operation 'AddAudioClip' implementation, should return SOAP_OK or error code
         virtual int AddAudioClip(_tr2__AddAudioClip *tr2__AddAudioClip, _tr2__AddAudioClipResponse &tr2__AddAudioClipResponse) SOAP_PURE_VIRTUAL;
         //
+        /// Web service operation 'AddTTSAudioClip' implementation, should return SOAP_OK or error code
+        virtual int AddTTSAudioClip(_tr2__AddTTSAudioClip *tr2__AddTTSAudioClip, _tr2__AddTTSAudioClipResponse &tr2__AddTTSAudioClipResponse) SOAP_PURE_VIRTUAL;
+        //
         /// Web service operation 'SetAudioClip' implementation, should return SOAP_OK or error code
         virtual int SetAudioClip(_tr2__SetAudioClip *tr2__SetAudioClip, _tr2__SetAudioClipResponse &tr2__SetAudioClipResponse) SOAP_PURE_VIRTUAL;
         //
@@ -261,5 +264,14 @@ A commercial use license is available from Genivia Inc., contact@genivia.com
         //
         /// Web service operation 'GetPlayingAudioClips' implementation, should return SOAP_OK or error code
         virtual int GetPlayingAudioClips(_tr2__GetPlayingAudioClips *tr2__GetPlayingAudioClips, _tr2__GetPlayingAudioClipsResponse &tr2__GetPlayingAudioClipsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'GetMulticastAudioDecoderConfigurations' implementation, should return SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurations(_tr2__GetMulticastAudioDecoderConfigurations *tr2__GetMulticastAudioDecoderConfigurations, _tr2__GetMulticastAudioDecoderConfigurationsResponse &tr2__GetMulticastAudioDecoderConfigurationsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'GetMulticastAudioDecoderConfigurationOptions' implementation, should return SOAP_OK or error code
+        virtual int GetMulticastAudioDecoderConfigurationOptions(_tr2__GetMulticastAudioDecoderConfigurationOptions *tr2__GetMulticastAudioDecoderConfigurationOptions, _tr2__GetMulticastAudioDecoderConfigurationOptionsResponse &tr2__GetMulticastAudioDecoderConfigurationOptionsResponse) SOAP_PURE_VIRTUAL;
+        //
+        /// Web service operation 'SetMulticastAudioDecoderConfiguration' implementation, should return SOAP_OK or error code
+        virtual int SetMulticastAudioDecoderConfiguration(_tr2__SetMulticastAudioDecoderConfiguration *tr2__SetMulticastAudioDecoderConfiguration, tr2__SetConfigurationResponse &tr2__SetMulticastAudioDecoderConfigurationResponse) SOAP_PURE_VIRTUAL;
     };
 #endif

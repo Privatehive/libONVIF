@@ -58,12 +58,10 @@ void Media2BindingService::Media2BindingService_init(soap_mode imode, soap_mode 
         { "xsi", "http://www.w3.org/2001/XMLSchema-instance", "http://www.w3.org/*/XMLSchema-instance", NULL },
         { "xsd", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/*/XMLSchema", NULL },
         { "c14n", "http://www.w3.org/2001/10/xml-exc-c14n#", NULL, NULL },
-        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
-        { "saml1", "urn:oasis:names:tc:SAML:1.0:assertion", NULL, NULL },
-        { "saml2", "urn:oasis:names:tc:SAML:2.0:assertion", NULL, NULL },
         { "wsu", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd", NULL, NULL },
         { "xenc", "http://www.w3.org/2001/04/xmlenc#", NULL, NULL },
         { "wsc", "http://docs.oasis-open.org/ws-sx/ws-secureconversation/200512", "http://schemas.xmlsoap.org/ws/2005/02/sc", NULL },
+        { "ds", "http://www.w3.org/2000/09/xmldsig#", NULL, NULL },
         { "wsse", "http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd", "http://docs.oasis-open.org/wss/oasis-wss-wssecurity-secext-1.1.xsd", NULL },
         { "chan", "http://schemas.microsoft.com/ws/2005/02/duplex", NULL, NULL },
         { "wsdd", "http://schemas.xmlsoap.org/ws/2005/04/discovery", NULL, NULL },
@@ -326,10 +324,14 @@ static int serve___tr2__GetWebRTCConfigurations(struct soap*, Media2BindingServi
 static int serve___tr2__SetWebRTCConfigurations(struct soap*, Media2BindingService*);
 static int serve___tr2__GetAudioClips(struct soap*, Media2BindingService*);
 static int serve___tr2__AddAudioClip(struct soap*, Media2BindingService*);
+static int serve___tr2__AddTTSAudioClip(struct soap*, Media2BindingService*);
 static int serve___tr2__SetAudioClip(struct soap*, Media2BindingService*);
 static int serve___tr2__DeleteAudioClip(struct soap*, Media2BindingService*);
 static int serve___tr2__PlayAudioClip(struct soap*, Media2BindingService*);
 static int serve___tr2__GetPlayingAudioClips(struct soap*, Media2BindingService*);
+static int serve___tr2__GetMulticastAudioDecoderConfigurations(struct soap*, Media2BindingService*);
+static int serve___tr2__GetMulticastAudioDecoderConfigurationOptions(struct soap*, Media2BindingService*);
+static int serve___tr2__SetMulticastAudioDecoderConfiguration(struct soap*, Media2BindingService*);
 
 int Media2BindingService::dispatch()
 {	return dispatch(this->soap);
@@ -340,118 +342,126 @@ int Media2BindingService::dispatch(struct soap* soap)
 	Media2BindingService_init(soap->imode, soap->omode);
 	if (soap->action)
 	{
-		const char *soap_action[] = { "http://www.onvif.org/ver20/media/wsdl/AddAudioClip", "http://www.onvif.org/ver20/media/wsdl/AddConfiguration", "http://www.onvif.org/ver20/media/wsdl/CreateMask", "http://www.onvif.org/ver20/media/wsdl/CreateOSD", "http://www.onvif.org/ver20/media/wsdl/CreateProfile", "http://www.onvif.org/ver20/media/wsdl/DeleteAudioClip", "http://www.onvif.org/ver20/media/wsdl/DeleteMask", "http://www.onvif.org/ver20/media/wsdl/DeleteOSD", "http://www.onvif.org/ver20/media/wsdl/DeleteProfile", "http://www.onvif.org/ver20/media/wsdl/GetAnalyticsConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioClips", "http://www.onvif.org/ver20/media/wsdl/GetAudioDecoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioDecoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioEncoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioEncoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioOutputConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioOutputConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioSourceConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioSourceConfigurations/", "http://www.onvif.org/ver20/media/wsdl/GetMaskOptions", "http://www.onvif.org/ver20/media/wsdl/GetMasks", "http://www.onvif.org/ver20/media/wsdl/GetMetadataConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetMetadataConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetOSDOptions", "http://www.onvif.org/ver20/media/wsdl/GetOSDs", "http://www.onvif.org/ver20/media/wsdl/GetPlayingAudioClips", "http://www.onvif.org/ver20/media/wsdl/GetProfiles", "http://www.onvif.org/ver20/media/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver20/media/wsdl/GetSnapshotUri", "http://www.onvif.org/ver20/media/wsdl/GetStreamUri", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderInstances", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceConfigurationOptions/", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceModes", "http://www.onvif.org/ver20/media/wsdl/GetWebRTCConfigurations", "http://www.onvif.org/ver20/media/wsdl/PlayAudioClip", "http://www.onvif.org/ver20/media/wsdl/RemoveConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioClip", "http://www.onvif.org/ver20/media/wsdl/SetAudioDecoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioEncoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioOutputConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioSourceConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetEQPreset", "http://www.onvif.org/ver20/media/wsdl/SetMask", "http://www.onvif.org/ver20/media/wsdl/SetMetadataConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetOSD", "http://www.onvif.org/ver20/media/wsdl/SetSynchronizationPoint", "http://www.onvif.org/ver20/media/wsdl/SetVideoEncoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetVideoSourceConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetVideoSourceMode", "http://www.onvif.org/ver20/media/wsdl/SetWebRTCConfigurations", "http://www.onvif.org/ver20/media/wsdl/StartMulticastStreaming", "http://www.onvif.org/ver20/media/wsdl/StopMulticastStreaming",  };
-		switch (soap_binary_search_string(soap_action, 55, soap->action))
+		const char *soap_action[] = { "http://www.onvif.org/ver20/media/wsdl/AddAudioClip", "http://www.onvif.org/ver20/media/wsdl/AddConfiguration", "http://www.onvif.org/ver20/media/wsdl/AddTTSAudioClip", "http://www.onvif.org/ver20/media/wsdl/CreateMask", "http://www.onvif.org/ver20/media/wsdl/CreateOSD", "http://www.onvif.org/ver20/media/wsdl/CreateProfile", "http://www.onvif.org/ver20/media/wsdl/DeleteAudioClip", "http://www.onvif.org/ver20/media/wsdl/DeleteMask", "http://www.onvif.org/ver20/media/wsdl/DeleteOSD", "http://www.onvif.org/ver20/media/wsdl/DeleteProfile", "http://www.onvif.org/ver20/media/wsdl/GetAnalyticsConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioClips", "http://www.onvif.org/ver20/media/wsdl/GetAudioDecoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioDecoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioEncoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioEncoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioOutputConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioOutputConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetAudioSourceConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetAudioSourceConfigurations/", "http://www.onvif.org/ver20/media/wsdl/GetMaskOptions", "http://www.onvif.org/ver20/media/wsdl/GetMasks", "http://www.onvif.org/ver20/media/wsdl/GetMetadataConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetMetadataConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetMulticastAudioDecoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetMulticastAudioDecoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetOSDOptions", "http://www.onvif.org/ver20/media/wsdl/GetOSDs", "http://www.onvif.org/ver20/media/wsdl/GetPlayingAudioClips", "http://www.onvif.org/ver20/media/wsdl/GetProfiles", "http://www.onvif.org/ver20/media/wsdl/GetServiceCapabilities", "http://www.onvif.org/ver20/media/wsdl/GetSnapshotUri", "http://www.onvif.org/ver20/media/wsdl/GetStreamUri", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderConfigurationOptions", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetVideoEncoderInstances", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceConfigurationOptions/", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceConfigurations", "http://www.onvif.org/ver20/media/wsdl/GetVideoSourceModes", "http://www.onvif.org/ver20/media/wsdl/GetWebRTCConfigurations", "http://www.onvif.org/ver20/media/wsdl/PlayAudioClip", "http://www.onvif.org/ver20/media/wsdl/RemoveConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioClip", "http://www.onvif.org/ver20/media/wsdl/SetAudioDecoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioEncoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioOutputConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetAudioSourceConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetEQPreset", "http://www.onvif.org/ver20/media/wsdl/SetMask", "http://www.onvif.org/ver20/media/wsdl/SetMetadataConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetMulticastAudioDecoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetOSD", "http://www.onvif.org/ver20/media/wsdl/SetSynchronizationPoint", "http://www.onvif.org/ver20/media/wsdl/SetVideoEncoderConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetVideoSourceConfiguration", "http://www.onvif.org/ver20/media/wsdl/SetVideoSourceMode", "http://www.onvif.org/ver20/media/wsdl/SetWebRTCConfigurations", "http://www.onvif.org/ver20/media/wsdl/StartMulticastStreaming", "http://www.onvif.org/ver20/media/wsdl/StopMulticastStreaming",  };
+		switch (soap_binary_search_string(soap_action, 59, soap->action))
 		{
 			case 0:	
 				return serve___tr2__AddAudioClip(soap, this);
 			case 1:	
 				return serve___tr2__AddConfiguration(soap, this);
 			case 2:	
-				return serve___tr2__CreateMask(soap, this);
+				return serve___tr2__AddTTSAudioClip(soap, this);
 			case 3:	
-				return serve___tr2__CreateOSD(soap, this);
+				return serve___tr2__CreateMask(soap, this);
 			case 4:	
-				return serve___tr2__CreateProfile(soap, this);
+				return serve___tr2__CreateOSD(soap, this);
 			case 5:	
-				return serve___tr2__DeleteAudioClip(soap, this);
+				return serve___tr2__CreateProfile(soap, this);
 			case 6:	
-				return serve___tr2__DeleteMask(soap, this);
+				return serve___tr2__DeleteAudioClip(soap, this);
 			case 7:	
-				return serve___tr2__DeleteOSD(soap, this);
+				return serve___tr2__DeleteMask(soap, this);
 			case 8:	
-				return serve___tr2__DeleteProfile(soap, this);
+				return serve___tr2__DeleteOSD(soap, this);
 			case 9:	
-				return serve___tr2__GetAnalyticsConfigurations(soap, this);
+				return serve___tr2__DeleteProfile(soap, this);
 			case 10:	
-				return serve___tr2__GetAudioClips(soap, this);
+				return serve___tr2__GetAnalyticsConfigurations(soap, this);
 			case 11:	
-				return serve___tr2__GetAudioDecoderConfigurationOptions(soap, this);
+				return serve___tr2__GetAudioClips(soap, this);
 			case 12:	
-				return serve___tr2__GetAudioDecoderConfigurations(soap, this);
+				return serve___tr2__GetAudioDecoderConfigurationOptions(soap, this);
 			case 13:	
-				return serve___tr2__GetAudioEncoderConfigurationOptions(soap, this);
+				return serve___tr2__GetAudioDecoderConfigurations(soap, this);
 			case 14:	
-				return serve___tr2__GetAudioEncoderConfigurations(soap, this);
+				return serve___tr2__GetAudioEncoderConfigurationOptions(soap, this);
 			case 15:	
-				return serve___tr2__GetAudioOutputConfigurationOptions(soap, this);
+				return serve___tr2__GetAudioEncoderConfigurations(soap, this);
 			case 16:	
-				return serve___tr2__GetAudioOutputConfigurations(soap, this);
+				return serve___tr2__GetAudioOutputConfigurationOptions(soap, this);
 			case 17:	
-				return serve___tr2__GetAudioSourceConfigurationOptions(soap, this);
+				return serve___tr2__GetAudioOutputConfigurations(soap, this);
 			case 18:	
-				return serve___tr2__GetAudioSourceConfigurations(soap, this);
+				return serve___tr2__GetAudioSourceConfigurationOptions(soap, this);
 			case 19:	
-				return serve___tr2__GetMaskOptions(soap, this);
+				return serve___tr2__GetAudioSourceConfigurations(soap, this);
 			case 20:	
-				return serve___tr2__GetMasks(soap, this);
+				return serve___tr2__GetMaskOptions(soap, this);
 			case 21:	
-				return serve___tr2__GetMetadataConfigurationOptions(soap, this);
+				return serve___tr2__GetMasks(soap, this);
 			case 22:	
-				return serve___tr2__GetMetadataConfigurations(soap, this);
+				return serve___tr2__GetMetadataConfigurationOptions(soap, this);
 			case 23:	
-				return serve___tr2__GetOSDOptions(soap, this);
+				return serve___tr2__GetMetadataConfigurations(soap, this);
 			case 24:	
-				return serve___tr2__GetOSDs(soap, this);
+				return serve___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, this);
 			case 25:	
-				return serve___tr2__GetPlayingAudioClips(soap, this);
+				return serve___tr2__GetMulticastAudioDecoderConfigurations(soap, this);
 			case 26:	
-				return serve___tr2__GetProfiles(soap, this);
+				return serve___tr2__GetOSDOptions(soap, this);
 			case 27:	
-				return serve___tr2__GetServiceCapabilities(soap, this);
+				return serve___tr2__GetOSDs(soap, this);
 			case 28:	
-				return serve___tr2__GetSnapshotUri(soap, this);
+				return serve___tr2__GetPlayingAudioClips(soap, this);
 			case 29:	
-				return serve___tr2__GetStreamUri(soap, this);
+				return serve___tr2__GetProfiles(soap, this);
 			case 30:	
-				return serve___tr2__GetVideoEncoderConfigurationOptions(soap, this);
+				return serve___tr2__GetServiceCapabilities(soap, this);
 			case 31:	
-				return serve___tr2__GetVideoEncoderConfigurations(soap, this);
+				return serve___tr2__GetSnapshotUri(soap, this);
 			case 32:	
-				return serve___tr2__GetVideoEncoderInstances(soap, this);
+				return serve___tr2__GetStreamUri(soap, this);
 			case 33:	
-				return serve___tr2__GetVideoSourceConfigurationOptions(soap, this);
+				return serve___tr2__GetVideoEncoderConfigurationOptions(soap, this);
 			case 34:	
-				return serve___tr2__GetVideoSourceConfigurations(soap, this);
+				return serve___tr2__GetVideoEncoderConfigurations(soap, this);
 			case 35:	
-				return serve___tr2__GetVideoSourceModes(soap, this);
+				return serve___tr2__GetVideoEncoderInstances(soap, this);
 			case 36:	
-				return serve___tr2__GetWebRTCConfigurations(soap, this);
+				return serve___tr2__GetVideoSourceConfigurationOptions(soap, this);
 			case 37:	
-				return serve___tr2__PlayAudioClip(soap, this);
+				return serve___tr2__GetVideoSourceConfigurations(soap, this);
 			case 38:	
-				return serve___tr2__RemoveConfiguration(soap, this);
+				return serve___tr2__GetVideoSourceModes(soap, this);
 			case 39:	
-				return serve___tr2__SetAudioClip(soap, this);
+				return serve___tr2__GetWebRTCConfigurations(soap, this);
 			case 40:	
-				return serve___tr2__SetAudioDecoderConfiguration(soap, this);
+				return serve___tr2__PlayAudioClip(soap, this);
 			case 41:	
-				return serve___tr2__SetAudioEncoderConfiguration(soap, this);
+				return serve___tr2__RemoveConfiguration(soap, this);
 			case 42:	
-				return serve___tr2__SetAudioOutputConfiguration(soap, this);
+				return serve___tr2__SetAudioClip(soap, this);
 			case 43:	
-				return serve___tr2__SetAudioSourceConfiguration(soap, this);
+				return serve___tr2__SetAudioDecoderConfiguration(soap, this);
 			case 44:	
-				return serve___tr2__SetEQPreset(soap, this);
+				return serve___tr2__SetAudioEncoderConfiguration(soap, this);
 			case 45:	
-				return serve___tr2__SetMask(soap, this);
+				return serve___tr2__SetAudioOutputConfiguration(soap, this);
 			case 46:	
-				return serve___tr2__SetMetadataConfiguration(soap, this);
+				return serve___tr2__SetAudioSourceConfiguration(soap, this);
 			case 47:	
-				return serve___tr2__SetOSD(soap, this);
+				return serve___tr2__SetEQPreset(soap, this);
 			case 48:	
-				return serve___tr2__SetSynchronizationPoint(soap, this);
+				return serve___tr2__SetMask(soap, this);
 			case 49:	
-				return serve___tr2__SetVideoEncoderConfiguration(soap, this);
+				return serve___tr2__SetMetadataConfiguration(soap, this);
 			case 50:	
-				return serve___tr2__SetVideoSourceConfiguration(soap, this);
+				return serve___tr2__SetMulticastAudioDecoderConfiguration(soap, this);
 			case 51:	
-				return serve___tr2__SetVideoSourceMode(soap, this);
+				return serve___tr2__SetOSD(soap, this);
 			case 52:	
-				return serve___tr2__SetWebRTCConfigurations(soap, this);
+				return serve___tr2__SetSynchronizationPoint(soap, this);
 			case 53:	
-				return serve___tr2__StartMulticastStreaming(soap, this);
+				return serve___tr2__SetVideoEncoderConfiguration(soap, this);
 			case 54:	
+				return serve___tr2__SetVideoSourceConfiguration(soap, this);
+			case 55:	
+				return serve___tr2__SetVideoSourceMode(soap, this);
+			case 56:	
+				return serve___tr2__SetWebRTCConfigurations(soap, this);
+			case 57:	
+				return serve___tr2__StartMulticastStreaming(soap, this);
+			case 58:	
 				return serve___tr2__StopMulticastStreaming(soap, this);
 		}
 	}
@@ -558,6 +568,8 @@ int Media2BindingService::dispatch(struct soap* soap)
 		return serve___tr2__GetAudioClips(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tr2:AddAudioClip"))
 		return serve___tr2__AddAudioClip(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tr2:AddTTSAudioClip"))
+		return serve___tr2__AddTTSAudioClip(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tr2:SetAudioClip"))
 		return serve___tr2__SetAudioClip(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tr2:DeleteAudioClip"))
@@ -566,6 +578,12 @@ int Media2BindingService::dispatch(struct soap* soap)
 		return serve___tr2__PlayAudioClip(soap, this);
 	if (!soap_match_tag(soap, soap->tag, "tr2:GetPlayingAudioClips"))
 		return serve___tr2__GetPlayingAudioClips(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tr2:GetMulticastAudioDecoderConfigurations"))
+		return serve___tr2__GetMulticastAudioDecoderConfigurations(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tr2:GetMulticastAudioDecoderConfigurationOptions"))
+		return serve___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, this);
+	if (!soap_match_tag(soap, soap->tag, "tr2:SetMulticastAudioDecoderConfiguration"))
+		return serve___tr2__SetMulticastAudioDecoderConfiguration(soap, this);
 	return soap->error = SOAP_NO_METHOD;
 }
 
@@ -2660,6 +2678,47 @@ static int serve___tr2__AddAudioClip(struct soap *soap, Media2BindingService *se
 	return soap_closesock(soap);
 }
 
+static int serve___tr2__AddTTSAudioClip(struct soap *soap, Media2BindingService *service)
+{	struct __tr2__AddTTSAudioClip soap_tmp___tr2__AddTTSAudioClip;
+	_tr2__AddTTSAudioClipResponse tr2__AddTTSAudioClipResponse;
+	tr2__AddTTSAudioClipResponse.soap_default(soap);
+	soap_default___tr2__AddTTSAudioClip(soap, &soap_tmp___tr2__AddTTSAudioClip);
+	if (!soap_get___tr2__AddTTSAudioClip(soap, &soap_tmp___tr2__AddTTSAudioClip, "-tr2:AddTTSAudioClip", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->AddTTSAudioClip(soap_tmp___tr2__AddTTSAudioClip.tr2__AddTTSAudioClip, tr2__AddTTSAudioClipResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tr2__AddTTSAudioClipResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tr2__AddTTSAudioClipResponse.soap_put(soap, "tr2:AddTTSAudioClipResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tr2__AddTTSAudioClipResponse.soap_put(soap, "tr2:AddTTSAudioClipResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
 static int serve___tr2__SetAudioClip(struct soap *soap, Media2BindingService *service)
 {	struct __tr2__SetAudioClip soap_tmp___tr2__SetAudioClip;
 	_tr2__SetAudioClipResponse tr2__SetAudioClipResponse;
@@ -2817,6 +2876,129 @@ static int serve___tr2__GetPlayingAudioClips(struct soap *soap, Media2BindingSer
 	 || soap_putheader(soap)
 	 || soap_body_begin_out(soap)
 	 || tr2__GetPlayingAudioClipsResponse.soap_put(soap, "tr2:GetPlayingAudioClipsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tr2__GetMulticastAudioDecoderConfigurations(struct soap *soap, Media2BindingService *service)
+{	struct __tr2__GetMulticastAudioDecoderConfigurations soap_tmp___tr2__GetMulticastAudioDecoderConfigurations;
+	_tr2__GetMulticastAudioDecoderConfigurationsResponse tr2__GetMulticastAudioDecoderConfigurationsResponse;
+	tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_default(soap);
+	soap_default___tr2__GetMulticastAudioDecoderConfigurations(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurations);
+	if (!soap_get___tr2__GetMulticastAudioDecoderConfigurations(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurations, "-tr2:GetMulticastAudioDecoderConfigurations", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->GetMulticastAudioDecoderConfigurations(soap_tmp___tr2__GetMulticastAudioDecoderConfigurations.tr2__GetMulticastAudioDecoderConfigurations, tr2__GetMulticastAudioDecoderConfigurationsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_put(soap, "tr2:GetMulticastAudioDecoderConfigurationsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tr2__GetMulticastAudioDecoderConfigurationsResponse.soap_put(soap, "tr2:GetMulticastAudioDecoderConfigurationsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tr2__GetMulticastAudioDecoderConfigurationOptions(struct soap *soap, Media2BindingService *service)
+{	struct __tr2__GetMulticastAudioDecoderConfigurationOptions soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions;
+	_tr2__GetMulticastAudioDecoderConfigurationOptionsResponse tr2__GetMulticastAudioDecoderConfigurationOptionsResponse;
+	tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_default(soap);
+	soap_default___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions);
+	if (!soap_get___tr2__GetMulticastAudioDecoderConfigurationOptions(soap, &soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions, "-tr2:GetMulticastAudioDecoderConfigurationOptions", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->GetMulticastAudioDecoderConfigurationOptions(soap_tmp___tr2__GetMulticastAudioDecoderConfigurationOptions.tr2__GetMulticastAudioDecoderConfigurationOptions, tr2__GetMulticastAudioDecoderConfigurationOptionsResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_put(soap, "tr2:GetMulticastAudioDecoderConfigurationOptionsResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tr2__GetMulticastAudioDecoderConfigurationOptionsResponse.soap_put(soap, "tr2:GetMulticastAudioDecoderConfigurationOptionsResponse", "")
+	 || soap_body_end_out(soap)
+	 || soap_envelope_end_out(soap)
+	 || soap_end_send(soap))
+		return soap->error;
+	return soap_closesock(soap);
+}
+
+static int serve___tr2__SetMulticastAudioDecoderConfiguration(struct soap *soap, Media2BindingService *service)
+{	struct __tr2__SetMulticastAudioDecoderConfiguration soap_tmp___tr2__SetMulticastAudioDecoderConfiguration;
+	tr2__SetConfigurationResponse tr2__SetMulticastAudioDecoderConfigurationResponse;
+	tr2__SetMulticastAudioDecoderConfigurationResponse.soap_default(soap);
+	soap_default___tr2__SetMulticastAudioDecoderConfiguration(soap, &soap_tmp___tr2__SetMulticastAudioDecoderConfiguration);
+	if (!soap_get___tr2__SetMulticastAudioDecoderConfiguration(soap, &soap_tmp___tr2__SetMulticastAudioDecoderConfiguration, "-tr2:SetMulticastAudioDecoderConfiguration", NULL))
+		return soap->error;
+	if (soap_body_end_in(soap)
+	 || soap_envelope_end_in(soap)
+	 || soap_end_recv(soap))
+		return soap->error;
+	soap->error = service->SetMulticastAudioDecoderConfiguration(soap_tmp___tr2__SetMulticastAudioDecoderConfiguration.tr2__SetMulticastAudioDecoderConfiguration, tr2__SetMulticastAudioDecoderConfigurationResponse);
+	if (soap->error)
+		return soap->error;
+	soap->encodingStyle = NULL; /* use SOAP literal style */
+	soap_serializeheader(soap);
+	tr2__SetMulticastAudioDecoderConfigurationResponse.soap_serialize(soap);
+	if (soap_begin_count(soap))
+		return soap->error;
+	if ((soap->mode & SOAP_IO_LENGTH))
+	{	if (soap_envelope_begin_out(soap)
+		 || soap_putheader(soap)
+		 || soap_body_begin_out(soap)
+		 || tr2__SetMulticastAudioDecoderConfigurationResponse.soap_put(soap, "tr2:SetMulticastAudioDecoderConfigurationResponse", "")
+		 || soap_body_end_out(soap)
+		 || soap_envelope_end_out(soap))
+			 return soap->error;
+	};
+	if (soap_end_count(soap)
+	 || soap_response(soap, SOAP_OK)
+	 || soap_envelope_begin_out(soap)
+	 || soap_putheader(soap)
+	 || soap_body_begin_out(soap)
+	 || tr2__SetMulticastAudioDecoderConfigurationResponse.soap_put(soap, "tr2:SetMulticastAudioDecoderConfigurationResponse", "")
 	 || soap_body_end_out(soap)
 	 || soap_envelope_end_out(soap)
 	 || soap_end_send(soap))
